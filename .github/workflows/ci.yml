@@ -1,0 +1,32 @@
+name: Mission 07 engineering checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: AZWORXSCIENCE/core
+          ref: e4df870760fdefb39745a0663983d85fba404466
+          path: .core
+          persist-credentials: false
+      - name: Validate pinned schema and six concepts
+        run: |
+          test "$(git -C .core rev-parse HEAD)" = e4df870760fdefb39745a0663983d85fba404466
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r .core/requirements.txt
+          .venv/bin/python .core/validator.py concepts/*/concept.json
+      - name: Execute manifest test cases
+        run: |
+          ulimit -t 60
+          ulimit -v 1048576
+          timeout 90 python3 -I -B tests/run_cases.py . --output /tmp/mission07-results.json

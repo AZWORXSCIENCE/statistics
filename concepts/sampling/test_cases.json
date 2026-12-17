@@ -1,0 +1,121 @@
+{
+  "concept_id": "statistics.inference.sampling",
+  "version": "0.1.0",
+  "execution_status": "prototype_harness_executed_12_of_12_passed; standalone_json_runner_not_yet_executed",
+  "tolerance_policy": {
+    "exact_standard_error_formulas": {"abs_tol": 1e-12, "rel_tol": 1e-12},
+    "exact_zero_boundaries": {"abs_tol": 1e-15, "rel_tol": 1e-15}
+  },
+  "precision_limitations": [
+    "Monte Carlo simulation outputs carry finite-replicate sampling error O(1/sqrt(B)) and are verified via deterministic seeds rather than machine-epsilon equality.",
+    "Exact analytical SE formulas are verified to <= 1e-12."
+  ],
+  "cases": [
+    {
+      "id": "T03_N1_se_infinite_pop",
+      "category": "normal",
+      "function": "standard_error_mean",
+      "input": {"sigma": 12.0, "n": 36, "population_size": null},
+      "expected": 2.0,
+      "analytical_reference": "12 / sqrt(36) = 2.0",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T03_N2_se_finite_pop_fpc",
+      "category": "normal",
+      "function": "standard_error_mean",
+      "input": {"sigma": 13.010478186403791, "n": 24, "population_size": 120},
+      "expected": 2.385337159818937,
+      "analytical_reference": "50-digit Decimal exact sigma/sqrt(24) * sqrt(96/119) on ecological population",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T03_N3_deterministic_srs_seed",
+      "category": "normal",
+      "function": "simple_random_sample",
+      "input": {"population": [1.0, 2.0, 3.0, 4.0, 5.0], "n": 3, "seed": 7, "with_replacement": false},
+      "expected": "identical_across_repeated_calls_with_seed_7",
+      "analytical_reference": "Deterministic PRNG reproducibility requirement"
+    },
+    {
+      "id": "T03_N4_srs_with_replacement_n_gt_N",
+      "category": "normal",
+      "function": "simple_random_sample",
+      "input": {"population": [1.0, 2.0, 3.0, 4.0, 5.0], "n": 8, "seed": 7, "with_replacement": true},
+      "expected": "length_equals_8",
+      "analytical_reference": "Sampling with replacement permits n > N"
+    },
+    {
+      "id": "T03_B1_census_fpc_zero",
+      "category": "boundary",
+      "function": "standard_error_mean",
+      "input": {"sigma": 10.0, "n": 50, "population_size": 50},
+      "expected": 0.0,
+      "analytical_reference": "When n = N, FPC = sqrt(0/(N-1)) = 0",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-15
+    },
+    {
+      "id": "T03_B2_zero_sigma",
+      "category": "boundary",
+      "function": "standard_error_mean",
+      "input": {"sigma": 0.0, "n": 10, "population_size": null},
+      "expected": 0.0,
+      "analytical_reference": "Degenerate constant population has SE = 0",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-15
+    },
+    {
+      "id": "T03_B3_N1_n1_safe_fpc",
+      "category": "boundary",
+      "function": "standard_error_mean",
+      "input": {"sigma": 5.0, "n": 1, "population_size": 1},
+      "expected": 0.0,
+      "analytical_reference": "Guard prevents 0/0 division when N = 1, n = 1",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-15
+    },
+    {
+      "id": "T03_I1_negative_sigma",
+      "category": "invalid",
+      "function": "standard_error_mean",
+      "input": {"sigma": -1.0, "n": 10},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Standard deviation cannot be negative"
+    },
+    {
+      "id": "T03_I2_zero_sample_size",
+      "category": "invalid",
+      "function": "standard_error_mean",
+      "input": {"sigma": 5.0, "n": 0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "n = 0 causes division by zero"
+    },
+    {
+      "id": "T03_I3_n_exceeds_N_in_se",
+      "category": "invalid",
+      "function": "standard_error_mean",
+      "input": {"sigma": 5.0, "n": 20, "population_size": 10},
+      "expected_exception": "ValueError",
+      "analytical_reference": "WOR sampling requires n <= N"
+    },
+    {
+      "id": "T03_I4_empty_population",
+      "category": "invalid",
+      "function": "simple_random_sample",
+      "input": {"population": [], "n": 1},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Cannot sample from empty population"
+    },
+    {
+      "id": "T03_I5_srs_wor_n_gt_N",
+      "category": "invalid",
+      "function": "simple_random_sample",
+      "input": {"population": [1.0, 2.0, 3.0], "n": 5, "seed": 0, "with_replacement": false},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Cannot draw 5 distinct items from 3 without replacement"
+    }
+  ]
+}

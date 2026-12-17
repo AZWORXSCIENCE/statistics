@@ -1,0 +1,31 @@
+# Correlation and Simple Linear Regression (`statistics.modeling.correlation-regression`, v0.1.0)
+
+## 1. Scatter Plots, Covariance, Pearson r, and Spearman Rank Correlation
+
+Every bivariate analysis should begin with a **scatter plot** of $Y$ against $X$. Anscombe's Quartet (1973) famously demonstrated that four geometrically distinct datasets—a linear scatter, a clean parabola, a line with a vertical outlier, and a vertical cluster plus one extreme-leverage point—can share identical means, variances, Pearson $r$, and fitted regression lines.
+
+**Sample covariance** $s_{xy} = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})$ captures whether $X$ and $Y$ vary together positively or negatively, but carries product units ($X \times Y$) that depend on measurement scale. Standardizing covariance yields **Pearson's product-moment correlation coefficient** $r = \frac{s_{xy}}{s_x s_y} = \frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}} \in [-1, 1]$ (Pearson, 1896; Rodgers & Nicewander, 1988), which is dimensionless and invariant to positive linear rescaling. Crucially, $r$ detects *linear* association: the exact symmetric parabola $y = x^2$ over $\{-3, -2, -1, 0, 1, 2, 3\}$ produces $r = 0.000$. As an introductory nonparametric extension, **Spearman's rank correlation** ($\rho_s$, Spearman, 1904) computes Pearson's $r$ on the **average ranks** of $X$ and $Y$, capturing any **monotonic** association and resisting numerical outliers: on $y = 2^{x-1}$ for $x \in \{1..8\}$, Pearson $r = 0.8504$, whereas Spearman $\rho_s = 1.0000$.
+
+## 2. Simple Linear Regression and Ordinary Least Squares (OLS)
+
+Whereas correlation is symmetric ($r(X, Y) = r(Y, X)$), **simple linear regression** is directional, modeling a quantitative response $Y$ from one predictor $X$:
+$$Y_i = \beta_0 + \beta_1 x_i + \varepsilon_i \qquad (i = 1, \dots, n).$$
+**Ordinary Least Squares (OLS)** chooses $(\hat{\beta}_0, \hat{\beta}_1)$ to minimize the **Sum of Squared Residuals** $\mathrm{SSE} = \sum_{i=1}^n e_i^2 = \sum_{i=1}^n (y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i)^2$:
+$$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = r\frac{s_y}{s_x}, \qquad \hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}, \qquad \hat{y}_i = \hat{\beta}_0 + \hat{\beta}_1 x_i, \qquad e_i = y_i - \hat{y}_i.$$
+The fitted line always passes through $(\bar{x}, \bar{y})$, and OLS residuals satisfy $\sum e_i = 0$ and $\sum x_i e_i = 0$. The **residual standard error** $s_e = \sqrt{\mathrm{MSE}} = \sqrt{\mathrm{SSE}/(n - 2)}$ estimates error standard deviation $\sigma$ with $n - 2$ degrees of freedom. Total response variance splits orthogonally as $\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}$, defining the **coefficient of determination** $R^2 = \mathrm{SSR}/\mathrm{SST} = 1 - \mathrm{SSE}/\mathrm{SST}$, which equals $r^2$ identically in simple linear regression with an intercept.
+
+## 3. Regression Assumptions, Influential Points, and Interval Prediction
+
+Valid slope inference ($\mathrm{SE}(\hat{\beta}_1) = s_e/\sqrt{S_{xx}}$, $t = \hat{\beta}_1/\mathrm{SE}(\hat{\beta}_1)$, $\nu = n - 2$) and response intervals require the four **LINE assumptions**: **L**inearity ($E[Y \mid x] = \beta_0 + \beta_1 x$), **I**ndependent errors (no drift or autocorrelation), **N**ormal errors ($\varepsilon_i \sim \mathcal{N}(0, \sigma^2)$), and **E**qual error variance (homoscedasticity across $x$). Because OLS squares residuals, it is highly sensitive to observations combining extreme predictor values (**leverage** $h_{ii} = \frac{1}{n} + \frac{(x_i - \bar{x})^2}{S_{xx}}$) with large residuals, quantified jointly by **Cook's distance** $D_i = \frac{e_i^2}{2\,\mathrm{MSE}}\frac{h_{ii}}{(1 - h_{ii})^2}$ (Cook, 1977).
+
+When predicting at a target value $x_0$, **interpolation** stays within $[\min x_i, \max x_i]$, whereas **extrapolation** projects beyond observed data where linearity may fail physically. Furthermore, a **Confidence Interval for the Mean Response** $E[Y \mid x_0]$ ($\mathrm{SE}_{\mathrm{CI}} = s_e\sqrt{\frac{1}{n} + \frac{(x_0 - \bar{x})^2}{S_{xx}}}$) is always strictly narrower than a **Prediction Interval for a New Individual Observation** $Y_{\mathrm{new}} \mid x_0$ ($\mathrm{SE}_{\mathrm{PI}} = s_e\sqrt{1 + \frac{1}{n} + \frac{(x_0 - \bar{x})^2}{S_{xx}}}$), because the latter includes the irreducible variance $+1$ of a single new error $\varepsilon_{\mathrm{new}}$ and relies strongly on error normality.
+
+## 4. Correlation Versus Causation and Confounding Variables
+
+Even a strong, statistically significant correlation cannot establish causation. A **confounding variable** $Z$ influencing both $X$ and $Y$ induces a strong spurious marginal correlation between $X$ and $Y$ even when $X$ has zero direct effect on $Y$. Establishing causal effects requires randomized assignment (breaking confounding pathways) or formal causal identification adjusting for confounders.
+
+## 5. Worked Reproducible Examples (Synthetic Physical Datasets)
+
+In **Dataset 6A (Heater Power W vs. Temperature Rise °C, $n = 8, \nu = 6$)** (`x = [2, 4, 6, 8, 10, 12, 14, 16]`, `y = [5.1, 8.9, 13.2, 16.8, 21.3, 24.7, 29.1, 32.9]`), exact rational arithmetic gives $\bar{x} = 9.0$ W, $\bar{y} = 19.0$ °C, $S_{xx} = 168.0$, $S_{yy} = 666.7$, $S_{xy} = 334.6$, and $s_{xy} = 47.8$ W·°C. OLS yields $\hat{\beta}_1 = 239/120 \approx 1.9917$ °C/W, $\hat{\beta}_0 = 43/40 = 1.075$ °C, $r = 0.999784$, $R^2 = 0.999568$, $s_e = 0.2192$ °C, $\mathrm{SE}(\hat{\beta}_1) = 0.01691$, and $t(\hat{\beta}_1) = 117.76$ ($p = 2.53\times 10^{-11}$). At $x_0 = 10$ W (interpolation), $\hat{y} = 20.992$ °C with 95% CI `(20.798, 21.186)` °C and wider 95% PI `(20.421, 21.562)` °C; at $x_0 = 30$ W (extrapolation), $\hat{y} = 60.825$ °C with 95% CI `(59.935, 61.715)` °C and 95% PI `(59.786, 61.864)` °C.
+
+Appending a single high-leverage anomaly `(30.0 W, 20.0 °C)` (**Dataset 6C**, $h_9 = 0.7333$, Cook's $D_9 = 9.6188$) drags $\hat{\beta}_1$ down from 1.9917 to 0.6308 °C/W and collapses $R^2$ from 0.9996 to 0.3338. Finally, in **Dataset 6D (Confounding Simulation, $n = 40$, `seed = 20260706`)**, ambient temperature $Z$ drives both cooling-fan speed $X$ ($r(Z, X) = 0.9934$) and water evaporation $Y$ ($r(Z, Y) = 0.9744$) with zero direct link from $X$ to $Y$; marginally $r(X, Y) = 0.9672$, yet controlling for $Z$ drops the partial correlation to $r(X, Y \mid Z) = -0.0301$.

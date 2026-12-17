@@ -1,0 +1,412 @@
+{
+  "registry_version": "0.1.0",
+  "mission": "AZWORXSCIENCE Mission 07 - Statistics Deep Research",
+  "date_compiled": "2026-12-17",
+  "rights_policy_note": "Source metadata recorded for provenance and future human rights verification. No third-party license is altered or re-granted; all original AZWORXSCIENCE drafts carry NOASSERTION pending formal clearance.",
+  "total_sources": 29,
+  "sources": [
+    {
+      "citation_key": "nist_sematech_handbook_2022",
+      "author_or_institution": "NIST/SEMATECH (National Institute of Standards and Technology)",
+      "title": "NIST/SEMATECH e-Handbook of Statistical Methods (NIST Handbook 151)",
+      "publication_date_or_version": "Created 2003-06-01; Last updated 2022-04-27 (DOI issued 2020-04-10)",
+      "doi_or_url": "https://doi.org/10.18434/M32189 ; https://www.itl.nist.gov/div898/handbook/",
+      "relevant_sections": "1.3.3.7 (Box Plot), 1.3.3.14 (Histogram), 1.3.3.26 (Scatter Plot), 1.3.5.1 (Location), 1.3.5.6 (Scale), 1.3.5.11 (Skewness/Kurtosis), 1.3.6.1-1.3.6.7 (Probability Distributions & Critical Value Tables), 4.1.4.1 & 4.4.3-4.4.5 (Linear Least Squares & Residual Diagnostics), 7.1.3-7.1.5 & 7.2.2-7.2.4 (Hypothesis Tests, Confidence Intervals, Wilson Score CI)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "U.S. Government work (17 U.S.C. 105; https://www.nist.gov/open/license); formal verification deferred.",
+      "concepts_supported": [
+        "statistics.descriptive.summary",
+        "statistics.probability.distributions",
+        "statistics.inference.sampling",
+        "statistics.inference.estimation",
+        "statistics.inference.hypothesis-tests",
+        "statistics.modeling.correlation-regression"
+      ],
+      "claims_supported": "Definitions and formulas for scale, skewness, histograms, box plots, Normal/Uniform/t/Binomial/Poisson PDFs/PMFs and moment existence conditions, Standard Normal and Student's t critical value reference tables, frequentist CI/test duality, Wilson score proportion interval, OLS estimation, residual diagnostics, and association vs. causation."
+    },
+    {
+      "citation_key": "illowsky_dean_2023_openstax",
+      "author_or_institution": "Barbara Illowsky and Susan Dean (OpenStax, Rice University)",
+      "title": "Introductory Statistics 2e",
+      "publication_date_or_version": "2nd Edition, published 2023-12-13 (Digital ISBN 978-1-961584-32-7)",
+      "doi_or_url": "https://openstax.org/books/introductory-statistics-2e/pages/1-introduction",
+      "relevant_sections": "Ch. 1 (1.1-1.3), Ch. 2 (2.3-2.7), Ch. 3 (3.1), Ch. 4 (4.2, 4.3, 4.6), Ch. 5 (5.2), Ch. 6 (6.1), Ch. 7 (7.1), Ch. 8 (8.1-8.3), Ch. 9 (9.1-9.5), Ch. 12 (12.2-12.6)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "CC BY-NC-SA 4.0 (cite-only reference; no passages or datasets reproduced).",
+      "concepts_supported": [
+        "statistics.descriptive.summary",
+        "statistics.probability.distributions",
+        "statistics.inference.sampling",
+        "statistics.inference.estimation",
+        "statistics.inference.hypothesis-tests",
+        "statistics.modeling.correlation-regression"
+      ],
+      "claims_supported": "Introductory pedagogy and definitions for sampling strategies, frequency tables, descriptive statistics, discrete/continuous distributions, Central Limit Theorem, one-sample confidence intervals, hypothesis testing, and linear regression."
+    },
+    {
+      "citation_key": "diez_cetinkaya_barr_2019_openintro",
+      "author_or_institution": "David Diez, Mine Cetinkaya-Rundel, and Christopher D. Barr (OpenIntro)",
+      "title": "OpenIntro Statistics",
+      "publication_date_or_version": "4th Edition, May 2019 (updated Aug 2019 / Apr 2022; Print ISBN 978-1-943450-07-7)",
+      "doi_or_url": "https://www.openintro.org/book/os/",
+      "relevant_sections": "Ch. 1 (Introduction to data), Ch. 2 (Summarizing data), Ch. 3 (Probability), Ch. 4 (Distributions of random variables), Ch. 5 (Foundations for inference), Ch. 6 (Inference for categorical data), Ch. 7 (Inference for numerical data), Ch. 8 (Introduction to linear regression)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Creative Commons Attribution-ShareAlike (cite-only reference; no passages or datasets reproduced).",
+      "concepts_supported": [
+        "statistics.descriptive.summary",
+        "statistics.probability.distributions",
+        "statistics.inference.sampling",
+        "statistics.inference.estimation",
+        "statistics.inference.hypothesis-tests",
+        "statistics.modeling.correlation-regression"
+      ],
+      "claims_supported": "Variable classification, sampling designs, observational vs. experimental causation, normal and binomial models, sampling variability, t-intervals, power, and introductory OLS diagnostics."
+    },
+    {
+      "citation_key": "stevens_1946_scales",
+      "author_or_institution": "S. S. Stevens",
+      "title": "On the Theory of Scales of Measurement",
+      "publication_date_or_version": "Science, Vol. 103, No. 2684, pp. 677-680, June 7, 1946",
+      "doi_or_url": "https://doi.org/10.1126/science.103.2684.677",
+      "relevant_sections": "pp. 677-680 (Nominal, Ordinal, Interval, and Ratio scale taxonomy and permissible statistics)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "All rights reserved (AAAS); cite-only scholarly reference.",
+      "concepts_supported": ["statistics.descriptive.summary"],
+      "claims_supported": "Formal four-level measurement scale taxonomy (nominal, ordinal, interval, ratio) and invariance conditions governing meaningful descriptive statistics."
+    },
+    {
+      "citation_key": "tukey_1977_eda",
+      "author_or_institution": "John W. Tukey",
+      "title": "Exploratory Data Analysis",
+      "publication_date_or_version": "Addison-Wesley, 1977 (ISBN 978-0-201-07616-5)",
+      "doi_or_url": "ISBN:978-0-201-07616-5",
+      "relevant_sections": "Ch. 2 (Five-number summaries, box-and-whisker schematic plots, 1.5*IQR and 3.0*IQR fences)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted monograph; cite-only scholarly reference.",
+      "concepts_supported": ["statistics.descriptive.summary"],
+      "claims_supported": "Construction of box plots, hinge/quartile definitions, whisker limits, and 1.5*IQR / 3.0*IQR exploratory outlier fences."
+    },
+    {
+      "citation_key": "hyndman_fan_1996_quantiles",
+      "author_or_institution": "Rob J. Hyndman and Yanan Fan",
+      "title": "Sample Quantiles in Statistical Packages",
+      "publication_date_or_version": "The American Statistician, Vol. 50, No. 4, pp. 361-365, Nov. 1996",
+      "doi_or_url": "https://doi.org/10.1080/00031305.1996.10473566",
+      "relevant_sections": "pp. 361-365 (Taxonomy of 9 sample quantile definitions; Type 7 default vs. Type 8 median-unbiased)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted journal article (ASA / Taylor & Francis); cite-only reference.",
+      "concepts_supported": ["statistics.descriptive.summary"],
+      "claims_supported": "Exact specification of nine sample quantile algorithms explaining software discrepancies and justifying explicit documentation of Type 7 linear interpolation."
+    },
+    {
+      "citation_key": "freedman_diaconis_1981_histogram",
+      "author_or_institution": "David Freedman and Persi Diaconis",
+      "title": "On the Histogram as a Density Estimator: L2 Theory",
+      "publication_date_or_version": "Zeitschrift fuer Wahrscheinlichkeitstheorie und Verwandte Gebiete, Vol. 57, No. 4, pp. 453-476, Dec. 1981",
+      "doi_or_url": "https://doi.org/10.1007/BF01025868",
+      "relevant_sections": "pp. 453-476 (Asymptotically L2-optimal bin width h = 2 * IQR * n^(-1/3))",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted journal article (Springer); cite-only reference.",
+      "concepts_supported": ["statistics.descriptive.summary"],
+      "claims_supported": "Robust IQR-based histogram bin-width rule as an alternative to Sturges' rule for density estimation."
+    },
+    {
+      "citation_key": "casella_berger_2002",
+      "author_or_institution": "George Casella and Roger L. Berger",
+      "title": "Statistical Inference",
+      "publication_date_or_version": "2nd Edition, Duxbury Press, 2002 (ISBN 0-534-24312-6)",
+      "doi_or_url": "ISBN:0-534-24312-6",
+      "relevant_sections": "Ch. 1-3 (Random Variables & Common Distributions), Ch. 4 (Covariance/Correlation), Ch. 5 (Properties of a Random Sample, CLT, Student's t), Ch. 7 (Point Estimation, Bias, MSE), Ch. 8 (Hypothesis Testing), Ch. 9 (Interval Estimation), Ch. 10 (Consistency), Ch. 11 (Simple Linear Regression)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted textbook; cite-only scholarly reference.",
+      "concepts_supported": [
+        "statistics.descriptive.summary",
+        "statistics.probability.distributions",
+        "statistics.inference.sampling",
+        "statistics.inference.estimation",
+        "statistics.inference.hypothesis-tests",
+        "statistics.modeling.correlation-regression"
+      ],
+      "claims_supported": "Formal mathematical proofs for Bessel's correction, expectation/variance properties, distribution moments, LLN/CLT, bias-variance MSE decomposition, pivotal confidence intervals, Neyman-Pearson testing, and OLS properties."
+    },
+    {
+      "citation_key": "wasserman_2004_all_of_statistics",
+      "author_or_institution": "Larry Wasserman",
+      "title": "All of Statistics: A Concise Course in Statistical Inference",
+      "publication_date_or_version": "Springer Texts in Statistics, Springer, 2004 (ISBN 978-1-4419-2322-6)",
+      "doi_or_url": "https://doi.org/10.1007/978-0-387-21736-9",
+      "relevant_sections": "Ch. 2 (Random Variables), Ch. 3 (Expectation), Ch. 5 (Convergence, LLN, CLT), Ch. 6 (Models & Inference), Ch. 9 (Parametric Inference & MSE), Ch. 10 (Hypothesis Testing & Multiple Testing), Ch. 13 (Linear Regression), Ch. 16 (Causal Inference)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted textbook (Springer); cite-only scholarly reference.",
+      "concepts_supported": [
+        "statistics.probability.distributions",
+        "statistics.inference.sampling",
+        "statistics.inference.estimation",
+        "statistics.inference.hypothesis-tests",
+        "statistics.modeling.correlation-regression"
+      ],
+      "claims_supported": "Convergence in probability and distribution, consistency, MSE risk decomposition, frequentist CI interpretation, multiplicity adjustments, and association vs. causation."
+    },
+    {
+      "citation_key": "cochran_1977_sampling",
+      "author_or_institution": "William G. Cochran",
+      "title": "Sampling Techniques",
+      "publication_date_or_version": "3rd Edition, John Wiley & Sons, 1977 (ISBN 978-0-471-16240-7)",
+      "doi_or_url": "ISBN:978-0-471-16240-7",
+      "relevant_sections": "Ch. 2 (Simple Random Sampling & Finite Population Correction), Ch. 5 (Stratified Random Sampling), Ch. 8 (Systematic Sampling), Ch. 9-10 (Cluster & Subsampling)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted monograph (Wiley); cite-only scholarly reference.",
+      "concepts_supported": ["statistics.inference.sampling"],
+      "claims_supported": "Exact finite-population variance formulas with FPC factor (N-n)/(N-1), proportional stratified variance reduction, systematic sampling periodicity hazards, and cluster sampling variance inflation."
+    },
+    {
+      "citation_key": "student_1908_probable_error",
+      "author_or_institution": "Student (William Sealy Gosset)",
+      "title": "The Probable Error of a Mean",
+      "publication_date_or_version": "Biometrika, Vol. 6, No. 1, pp. 1-25, March 1908",
+      "doi_or_url": "https://doi.org/10.1093/biomet/6.1.1",
+      "relevant_sections": "Sections I-III, pp. 1-25 (Distribution of sample variance, independence of sample mean and sample SD under normality, derivation of Student's t distribution)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Historical primary journal article (Oxford Academic / Biometrika); cite-only reference.",
+      "concepts_supported": [
+        "statistics.inference.estimation",
+        "statistics.inference.hypothesis-tests"
+      ],
+      "claims_supported": "Small-sample distribution of the standardized mean when population standard deviation is estimated from a normal sample."
+    },
+    {
+      "citation_key": "neyman_1937_estimation",
+      "author_or_institution": "Jerzy Neyman",
+      "title": "Outline of a Theory of Statistical Estimation Based on the Classical Theory of Probability",
+      "publication_date_or_version": "Philosophical Transactions of the Royal Society of London, Series A, Vol. 236, No. 767, pp. 333-380, Aug. 1937",
+      "doi_or_url": "https://doi.org/10.1098/rsta.1937.0005",
+      "relevant_sections": "pp. 333-380 (Foundational frequentist definition of confidence intervals and coverage probability)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted journal article (Royal Society); cite-only reference.",
+      "concepts_supported": ["statistics.inference.estimation"],
+      "claims_supported": "Canonical frequentist theory of interval estimation establishing that the confidence coefficient applies to the random interval-generating procedure, not to a fixed realized interval."
+    },
+    {
+      "citation_key": "wilson_1927_probable_inference",
+      "author_or_institution": "Edwin B. Wilson",
+      "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+      "publication_date_or_version": "Journal of the American Statistical Association, Vol. 22, No. 158, pp. 209-212, 1927",
+      "doi_or_url": "https://doi.org/10.1080/01621459.1927.10502953",
+      "relevant_sections": "pp. 209-212 (Quadratic inversion producing the Wilson score confidence interval for a binomial proportion)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted journal article (Taylor & Francis / ASA); cite-only reference.",
+      "concepts_supported": ["statistics.inference.estimation"],
+      "claims_supported": "Exact quadratic derivation of the Wilson score interval avoiding zero-width boundary collapse of the Wald interval."
+    },
+    {
+      "citation_key": "agresti_coull_1998_binomial",
+      "author_or_institution": "Alan Agresti and Brent A. Coull",
+      "title": "Approximate is Better than 'Exact' for Interval Estimation of Binomial Proportions",
+      "publication_date_or_version": "The American Statistician, Vol. 52, No. 2, pp. 119-126, 1998",
+      "doi_or_url": "https://doi.org/10.1080/00031305.1998.10480550",
+      "relevant_sections": "pp. 119-126 (Coverage probability evaluation of Wald, Wilson score, and Clopper-Pearson intervals)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted journal article (ASA / Taylor & Francis); cite-only reference.",
+      "concepts_supported": ["statistics.inference.estimation"],
+      "claims_supported": "Empirical and theoretical demonstration that the Wald interval suffers erratic under-coverage near boundaries and small n, whereas the Wilson score interval performs reliably across nearly all (n, p)."
+    },
+    {
+      "citation_key": "neyman_pearson_1933_tests",
+      "author_or_institution": "Jerzy Neyman and Egon Sharpe Pearson",
+      "title": "IX. On the Problem of the Most Efficient Tests of Statistical Hypotheses",
+      "publication_date_or_version": "Philosophical Transactions of the Royal Society of London, Series A, Vol. 231, No. 694-706, pp. 289-337, Feb. 1933",
+      "doi_or_url": "https://doi.org/10.1098/rsta.1933.0009",
+      "relevant_sections": "pp. 289-337 (Formal Type I and Type II errors, critical regions, and power maximization)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted journal article (Royal Society); cite-only reference.",
+      "concepts_supported": ["statistics.inference.hypothesis-tests"],
+      "claims_supported": "Formal framework of Type I error (alpha), Type II error (beta), critical regions, and statistical power (1 - beta)."
+    },
+    {
+      "citation_key": "welch_1947_generalization",
+      "author_or_institution": "B. L. Welch",
+      "title": "The Generalization of 'Student's' Problem When Several Different Population Variances Are Involved",
+      "publication_date_or_version": "Biometrika, Vol. 34, No. 1-2, pp. 28-35, 1947",
+      "doi_or_url": "https://doi.org/10.1093/biomet/34.1-2.28",
+      "relevant_sections": "pp. 28-35 (Unequal-variance two-sample t-test and effective degrees of freedom approximation)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted journal article (Oxford Academic / Biometrika); cite-only reference.",
+      "concepts_supported": ["statistics.inference.hypothesis-tests"],
+      "claims_supported": "Welch's two-sample t-test statistic and approximate degrees of freedom avoiding the homoscedasticity assumption."
+    },
+    {
+      "citation_key": "cohen_1988_power",
+      "author_or_institution": "Jacob Cohen",
+      "title": "Statistical Power Analysis for the Behavioral Sciences",
+      "publication_date_or_version": "2nd Edition, Lawrence Erlbaum Associates / Routledge, 1988 (ISBN 978-0-8058-0283-2)",
+      "doi_or_url": "https://doi.org/10.4324/9780203771587",
+      "relevant_sections": "Ch. 1 (Concepts of Power Analysis, pp. 1-17) and Ch. 2 (The t Test for Means & Effect Size Index d, pp. 19-66)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted monograph (Routledge); cite-only scholarly reference.",
+      "concepts_supported": ["statistics.inference.hypothesis-tests"],
+      "claims_supported": "Standardized mean-difference effect size (Cohen's d) and power analysis design relationships among alpha, beta, effect size, and sample size."
+    },
+    {
+      "citation_key": "benjamini_hochberg_1995_fdr",
+      "author_or_institution": "Yoav Benjamini and Yosef Hochberg",
+      "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+      "publication_date_or_version": "Journal of the Royal Statistical Society: Series B (Methodological), Vol. 57, No. 1, pp. 289-300, 1995",
+      "doi_or_url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
+      "relevant_sections": "Sections 1-3, pp. 289-294 (FWER vs. FDR definition and step-up BH procedure)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted journal article (Wiley / RSS); cite-only reference.",
+      "concepts_supported": ["statistics.inference.hypothesis-tests"],
+      "claims_supported": "Multiple-testing error rate distinction (FWER vs. FDR) and the Benjamini-Hochberg step-up adjusted p-value algorithm."
+    },
+    {
+      "citation_key": "wasserstein_lazar_2016_asa",
+      "author_or_institution": "Ronald L. Wasserstein and Nicole A. Lazar (American Statistical Association)",
+      "title": "The ASA's Statement on p-Values: Context, Process, and Purpose",
+      "publication_date_or_version": "The American Statistician, Vol. 70, No. 2, pp. 129-133, 2016",
+      "doi_or_url": "https://doi.org/10.1080/00031305.2016.1154108",
+      "relevant_sections": "Section 3 (Six Principles on p-Values, pp. 131-132)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Open-access ASA policy statement in Taylor & Francis; cite-only reference.",
+      "concepts_supported": ["statistics.inference.hypothesis-tests"],
+      "claims_supported": "Authoritative six principles on p-values: incompatibility metric, non-equivalence to P(H0 true), opposition to mechanical bright-line thresholds, requirement for full reporting against p-hacking, and separation from effect size/practical importance."
+    },
+    {
+      "citation_key": "wasserstein_schirm_lazar_2019",
+      "author_or_institution": "Ronald L. Wasserstein, Allen L. Schirm, and Nicole A. Lazar",
+      "title": "Moving to a World Beyond 'p < 0.05'",
+      "publication_date_or_version": "The American Statistician, Vol. 73, Issue sup1, pp. 1-19, March 2019",
+      "doi_or_url": "https://doi.org/10.1080/00031305.2019.1583913",
+      "relevant_sections": "pp. 1-19 (Editorial guidance against dichotomizing scientific conclusions solely by p < 0.05)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Open-access editorial (Taylor & Francis); cite-only reference.",
+      "concepts_supported": ["statistics.inference.hypothesis-tests"],
+      "claims_supported": "Scientific integrity recommendations emphasizing transparent reporting of effect sizes, interval estimates, uncertainty, and full analytic workflows."
+    },
+    {
+      "citation_key": "pearson_1896_regression",
+      "author_or_institution": "Karl Pearson",
+      "title": "VII. Mathematical Contributions to the Theory of Evolution.—III. Regression, Heredity, and Panmixia",
+      "publication_date_or_version": "Philosophical Transactions of the Royal Society of London, Series A, Vol. 187, pp. 253-318, Dec. 1896",
+      "doi_or_url": "https://doi.org/10.1098/rsta.1896.0007",
+      "relevant_sections": "pp. 253-318 (Product-moment correlation coefficient and linear regression formulation)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Historical primary journal article (Royal Society); cite-only reference.",
+      "concepts_supported": ["statistics.modeling.correlation-regression"],
+      "claims_supported": "Historical and mathematical formalization of Pearson's product-moment correlation coefficient and linear regression."
+    },
+    {
+      "citation_key": "spearman_1904_association",
+      "author_or_institution": "C. Spearman",
+      "title": "The Proof and Measurement of Association between Two Things",
+      "publication_date_or_version": "The American Journal of Psychology, Vol. 15, No. 1, pp. 72-101, 1904",
+      "doi_or_url": "https://doi.org/10.2307/1412159",
+      "relevant_sections": "pp. 72-101 (Rank-order correlation for monotonic association)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Historical primary journal article; cite-only reference.",
+      "concepts_supported": ["statistics.modeling.correlation-regression"],
+      "claims_supported": "Rank-based correlation coefficient measuring monotonic association without requiring linearity."
+    },
+    {
+      "citation_key": "rodgers_nicewander_1988",
+      "author_or_institution": "Joseph Lee Rodgers and W. Alan Nicewander",
+      "title": "Thirteen Ways to Look at the Correlation Coefficient",
+      "publication_date_or_version": "The American Statistician, Vol. 42, No. 1, pp. 59-66, Feb. 1988",
+      "doi_or_url": "https://doi.org/10.1080/00031305.1988.10475524",
+      "relevant_sections": "pp. 59-66 (Algebraic, geometric cosine, standardized-slope, and variance-ratio interpretations of Pearson's r)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted journal article (ASA / Taylor & Francis); cite-only reference.",
+      "concepts_supported": ["statistics.modeling.correlation-regression"],
+      "claims_supported": "Equivalence of Pearson's r to standardized OLS slope, cosine of angle between centered data vectors, scale invariance, and R^2 = r^2 in SLR."
+    },
+    {
+      "citation_key": "anscombe_1973_graphs",
+      "author_or_institution": "F. J. Anscombe",
+      "title": "Graphs in Statistical Analysis",
+      "publication_date_or_version": "The American Statistician, Vol. 27, No. 1, pp. 17-21, Feb. 1973",
+      "doi_or_url": "https://doi.org/10.1080/00031305.1973.10478966",
+      "relevant_sections": "pp. 17-21 (Anscombe's Quartet demonstrating identical summary/regression statistics across distinct geometric datasets)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted journal article (ASA / Taylor & Francis); cite-only reference.",
+      "concepts_supported": [
+        "statistics.descriptive.summary",
+        "statistics.modeling.correlation-regression"
+      ],
+      "claims_supported": "Necessity of scatter plots and graphical residual diagnostics because structurally distinct datasets can yield identical means, variances, correlations, and OLS lines."
+    },
+    {
+      "citation_key": "cook_1977_influential",
+      "author_or_institution": "R. Dennis Cook",
+      "title": "Detection of Influential Observation in Linear Regression",
+      "publication_date_or_version": "Technometrics, Vol. 19, No. 1, pp. 15-18, Feb. 1977",
+      "doi_or_url": "https://doi.org/10.1080/00401706.1977.10489493",
+      "relevant_sections": "pp. 15-18 (Cook's Distance D_i combining residual magnitude and leverage h_ii)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "Copyrighted journal article (Taylor & Francis / ASQ & ASA); cite-only reference.",
+      "concepts_supported": ["statistics.modeling.correlation-regression"],
+      "claims_supported": "Formal diagnostic metric (Cook's distance) quantifying each observation's combined leverage and residual influence on OLS regression estimates."
+    },
+    {
+      "citation_key": "r_core_team_2025_stats",
+      "author_or_institution": "R Core Team (R Foundation for Statistical Computing)",
+      "title": "R: A Language and Environment for Statistical Computing — stats Package Documentation",
+      "publication_date_or_version": "2025 (R-devel manual pages indexed 2026-12-07)",
+      "doi_or_url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/",
+      "relevant_sections": "quantile.html, Binomial.html, Poisson.html, Uniform.html, Normal.html, TDist.html, t.test.html, prop.test.html, p.adjust.html, cor.html, lm.html, predict.lm.html",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "GNU General Public License (GPL); cite-only technical specification reference.",
+      "concepts_supported": [
+        "statistics.descriptive.summary",
+        "statistics.probability.distributions",
+        "statistics.inference.estimation",
+        "statistics.inference.hypothesis-tests",
+        "statistics.modeling.correlation-regression"
+      ],
+      "claims_supported": "Canonical statistical software conventions for Type 7 quantiles, distribution parameterizations and boundary behavior, Welch t-test defaults, p.adjust multiplicity algorithms, and OLS prediction intervals."
+    },
+    {
+      "citation_key": "mit_ocw_1805_2022",
+      "author_or_institution": "Jeremy Orloff and Jonathan Bloom (Massachusetts Institute of Technology: MIT OpenCourseWare)",
+      "title": "18.05 Introduction to Probability and Statistics (Spring 2022)",
+      "publication_date_or_version": "Spring 2022",
+      "doi_or_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+      "relevant_sections": "Probability and Statistics Class Notes (Probability vs. Statistical Inference, Random Variables, Frequentist vs. Bayesian Intervals, Hypothesis Testing)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "CC BY-NC-SA (MIT OCW; cite-only reference).",
+      "concepts_supported": [
+        "statistics.probability.distributions",
+        "statistics.inference.sampling",
+        "statistics.inference.estimation",
+        "statistics.inference.hypothesis-tests"
+      ],
+      "claims_supported": "Conceptual distinction between forward probability modeling and inverse statistical inference, frequentist vs. Bayesian interval interpretation, and sampling frameworks."
+    },
+    {
+      "citation_key": "penn_state_stat501",
+      "author_or_institution": "Department of Statistics, The Pennsylvania State University",
+      "title": "STAT 501: Regression Methods (Online Course Notes)",
+      "publication_date_or_version": "Online Edition (accessed 2026-12-17)",
+      "doi_or_url": "https://online.stat.psu.edu/stat501/Lesson01.html ; https://online.stat.psu.edu/stat501/Lesson03.html",
+      "relevant_sections": "Lesson 1 (Simple Linear Regression & Extrapolation), Lesson 3 (Confidence Interval for Mean Response vs. Prediction Interval for New Response), Lesson 7 (Assumptions), Lesson 9 (Transformations), Lesson 11 (Influential Points)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "University online educational resource (cite-only reference; no text/data copied).",
+      "concepts_supported": ["statistics.modeling.correlation-regression"],
+      "claims_supported": "SLR LINE conditions, exact CI vs. PI standard error formulas showing irreducible MSE term in prediction intervals, and extrapolation hazards."
+    },
+    {
+      "citation_key": "nist_dlmf_2025",
+      "author_or_institution": "F. W. J. Olver, A. B. Olde Daalhuis, D. W. Lozier, B. I. Schneider, et al. (eds.), NIST",
+      "title": "NIST Digital Library of Mathematical Functions (DLMF)",
+      "publication_date_or_version": "Online Reference (2025 release)",
+      "doi_or_url": "https://dlmf.nist.gov/",
+      "relevant_sections": "Section 8.17 (Incomplete Beta Functions: Eqs. 8.17.1, 8.17.2, 8.17.4 and continued-fraction evaluation)",
+      "date_accessed": "2026-12-17",
+      "upstream_license_note": "U.S. Government work (NIST); cite-only mathematical reference.",
+      "concepts_supported": [
+        "statistics.inference.estimation",
+        "statistics.inference.hypothesis-tests",
+        "statistics.modeling.correlation-regression"
+      ],
+      "claims_supported": "Regularized incomplete beta function definition, symmetry identity, and continued-fraction representation used to evaluate Student's t CDFs in pure Python."
+    }
+  ]
+}

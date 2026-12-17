@@ -1,0 +1,251 @@
+{
+  "concept_id": "statistics.inference.hypothesis-tests",
+  "version": "0.1.0",
+  "execution_status": "prototype_harness_executed_12_of_12_passed; standalone_json_runner_not_yet_executed",
+  "tolerance_policy": {
+    "test_statistics_and_effect_sizes": {
+      "abs_tol": 1e-09,
+      "rel_tol": 1e-09
+    },
+    "student_t_p_values": {
+      "abs_tol": 1e-09,
+      "rel_tol": 1e-07
+    },
+    "multiplicity_adjustments": {
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    }
+  },
+  "precision_limitations": [
+    "Extremely small two-sided p-values (< 1e-15) computed as 2*(1 - F(|t|)) suffer cancellation near 1.0; educational test cases lie well above 1e-12."
+  ],
+  "cases": [
+    {
+      "id": "T05_N1_one_sample_t_stat",
+      "category": "normal",
+      "function": "one_sample_t_test.t",
+      "input": {
+        "data": [
+          41.2,
+          42.5,
+          40.8,
+          43.1,
+          41.9,
+          42.0,
+          40.5,
+          42.8,
+          41.6,
+          42.6
+        ],
+        "mu0": 40.0,
+        "alternative": "two-sided"
+      },
+      "expected": 6.881970359932207,
+      "analytical_reference": "50-digit Decimal exact (41.9 - 40.0) / sqrt((343/450)/10)",
+      "abs_tol": 1e-09,
+      "rel_tol": 1e-09
+    },
+    {
+      "id": "T05_N2_one_sample_t_pval_two",
+      "category": "normal",
+      "function": "one_sample_t_test.p_value",
+      "input": {
+        "data": [
+          41.2,
+          42.5,
+          40.8,
+          43.1,
+          41.9,
+          42.0,
+          40.5,
+          42.8,
+          41.6,
+          42.6
+        ],
+        "mu0": 40.0,
+        "alternative": "two-sided"
+      },
+      "expected": 7.210646910324505e-05,
+      "analytical_reference": "2 * (1 - F_{t,9}(6.8819703599)) via incomplete beta continued fraction",
+      "abs_tol": 1e-09,
+      "rel_tol": 1e-07
+    },
+    {
+      "id": "T05_N3_one_tailed_equals_half_two_tailed",
+      "category": "normal",
+      "function": "one_sample_t_test.p_value",
+      "input": {
+        "data": [
+          41.2,
+          42.5,
+          40.8,
+          43.1,
+          41.9,
+          42.0,
+          40.5,
+          42.8,
+          41.6,
+          42.6
+        ],
+        "mu0": 40.0,
+        "alternative": "greater"
+      },
+      "expected": 3.605323671173434e-05,
+      "analytical_reference": "Exact symmetry of Student's t: p_greater = 0.5 * p_two for t > 0; Independent SciPy Student t survival function from sample mean and unbiased sample standard deviation. Also test one-tail/two-tail symmetry.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-09
+    },
+    {
+      "id": "T05_N4_cohen_d_one_sample",
+      "category": "normal",
+      "function": "one_sample_t_test.cohen_d",
+      "input": {
+        "data": [
+          41.2,
+          42.5,
+          40.8,
+          43.1,
+          41.9,
+          42.0,
+          40.5,
+          42.8,
+          41.6,
+          42.6
+        ],
+        "mu0": 40.0
+      },
+      "expected": 2.176270112715456,
+      "analytical_reference": "50-digit Decimal exact 1.9 / sqrt(343/450)",
+      "abs_tol": 1e-09,
+      "rel_tol": 1e-09
+    },
+    {
+      "id": "T05_N5_bh_fdr_adjustment",
+      "category": "normal",
+      "function": "benjamini_hochberg_adjust",
+      "input": {
+        "p_values": [
+          0.004,
+          0.018,
+          0.039,
+          0.14,
+          0.62
+        ]
+      },
+      "expected": [
+        0.02,
+        0.045,
+        0.065,
+        0.175,
+        0.62
+      ],
+      "analytical_reference": "Step-up BH formula p_(i) * 5 / i with monotone enforcement",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T05_B1_zero_t_pval_1",
+      "category": "boundary",
+      "function": "one_sample_t_test",
+      "input": {
+        "data": [
+          1.0,
+          3.0,
+          5.0
+        ],
+        "mu0": 3.0,
+        "alternative": "two-sided"
+      },
+      "expected": {
+        "t": 0.0,
+        "p_value": 1.0
+      },
+      "analytical_reference": "xbar = mu0 yields t = 0 and two-sided p = 1.0",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T05_B2_bh_single_test",
+      "category": "boundary",
+      "function": "benjamini_hochberg_adjust",
+      "input": {
+        "p_values": [
+          0.05
+        ]
+      },
+      "expected": [
+        0.05
+      ],
+      "analytical_reference": "m = 1 leaves p-value unchanged",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-15
+    },
+    {
+      "id": "T05_I1_constant_sample_t_test",
+      "category": "invalid",
+      "function": "one_sample_t_test",
+      "input": {
+        "data": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "mu0": 4.0
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Zero sample variance produces 0/0 undefined t-statistic"
+    },
+    {
+      "id": "T05_I2_n1_t_test",
+      "category": "invalid",
+      "function": "one_sample_t_test",
+      "input": {
+        "data": [
+          4.0
+        ],
+        "mu0": 4.0
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Requires n >= 2 for sample variance"
+    },
+    {
+      "id": "T05_I3_invalid_alternative",
+      "category": "invalid",
+      "function": "one_sample_t_test",
+      "input": {
+        "data": [
+          41.2,
+          42.5,
+          40.8
+        ],
+        "mu0": 40.0,
+        "alternative": "invalid"
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Unrecognized alternative hypothesis string"
+    },
+    {
+      "id": "T05_I4_out_of_range_pval",
+      "category": "invalid",
+      "function": "benjamini_hochberg_adjust",
+      "input": {
+        "p_values": [
+          0.05,
+          1.2
+        ]
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "p-values must lie in [0, 1]"
+    },
+    {
+      "id": "T05_I5_empty_pvals",
+      "category": "invalid",
+      "function": "benjamini_hochberg_adjust",
+      "input": {
+        "p_values": []
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Requires at least one p-value"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ Statistika dan probabilitas
 
 **Draft-active · Fundamental Sciences** — Probability, descriptive statistics and inference.
 
-This repository holds a place in the [organization registry](https://github.com/AZWORXSCIENCE/science/blob/main/registry/repositories.json). No implementation, dataset or reviewed release is available here.
+This repository holds a place in the [organization registry](https://github.com/AZWORXSCIENCE/science/blob/main/registry/repositories.json). Six preliminary research concepts are included in this material candidate; no reviewed release or dataset is asserted.
 
 ## Draft activation and integration
 
@@ -17,4 +17,4 @@ See [contribution guidance](CONTRIBUTING.md) and [agent instructions](AGENTS.md)
 
 ## Mission 07 research preparation
 
-[Six proposed concepts and unified Gemini handoff](RESEARCH_PLAN.md). Gemini handoff received; material integration PR pending.
+[Six proposed concepts and unified Gemini handoff](RESEARCH_PLAN.md). Gemini handoff integrated as a material candidate awaiting owner approval. See [engineering integration evidence](evidence/mission-07-integration.md).

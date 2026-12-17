@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.1.0",
+  "id": "statistics.inference.hypothesis-tests",
+  "title": "Hypothesis Testing",
+  "domain": "statistics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "statistics.inference.estimation"
+  ],
+  "learning_objectives": [
+    "Formulate null (H0) and alternative (Ha) hypotheses for one-tailed and two-tailed tests and specify significance level alpha prior to data inspection.",
+    "Compute and interpret test statistics, critical values, and p-values for one-sample z-tests, one-sample t-tests, and Welch's unequal-variance two-sample t-test.",
+    "Distinguish Type I error (alpha), Type II error (beta), and statistical power (1 - beta), and evaluate how sample size, effect size, and variability govern power.",
+    "Explain accurately what a p-value is (data incompatibility under H0) and what it is not (never the probability that H0 is true or a measure of practical importance).",
+    "Quantify standardized effect sizes (Cohen's d, Hedges' g), apply Bonferroni and Benjamini-Hochberg multiple-testing corrections, and uphold transparent reporting against p-hacking."
+  ],
+  "assumptions": [
+    "Exact finite-sample t-test p-values assume independent random sampling from normal populations with nonzero sample variance; Welch's two-sample t-test relaxes equal population variances using approximate Satterthwaite degrees of freedom.",
+    "One-sample z-tests assume known population standard deviation sigma > 0 and either normal parent data or sufficiently large n for CLT validity.",
+    "Test direction (one-tailed vs. two-tailed), significance level alpha, and analysis plan must be specified before examining data to preserve nominal Type I error control.",
+    "All p-values are conditional on the entire statistical model (random sampling, independence, distributional form) as well as H0."
+  ],
+  "equations": [
+    {
+      "latex": "Z = \\frac{\\bar{X} - \\mu_0}{\\sigma / \\sqrt{n}}, \\qquad T = \\frac{\\bar{X} - \\mu_0}{S / \\sqrt{n}} \\sim t_{n - 1} \\; (\\text{under } H_0)",
+      "symbols": [
+        {"symbol": "\\mu_0", "meaning": "hypothesized null population mean", "unit": "unit of X"},
+        {"symbol": "Z, T", "meaning": "one-sample z and Student's t test statistics", "unit": "dimensionless"},
+        {"symbol": "S", "meaning": "sample standard deviation (S > 0)", "unit": "unit of X"}
+      ]
+    },
+    {
+      "latex": "T_W = \\frac{\\bar{X}_1 - \\bar{X}_2}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}}, \\qquad \\nu_W = \\frac{\\left(\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}\\right)^2}{\\frac{(s_1^2/n_1)^2}{n_1 - 1} + \\frac{(s_2^2/n_2)^2}{n_2 - 1}}",
+      "symbols": [
+        {"symbol": "T_W", "meaning": "Welch two-sample t-statistic", "unit": "dimensionless"},
+        {"symbol": "\\nu_W", "meaning": "Welch-Satterthwaite effective degrees of freedom", "unit": "dimensionless"},
+        {"symbol": "s_1^2, s_2^2", "meaning": "group sample variances", "unit": "squared unit of X"}
+      ]
+    },
+    {
+      "latex": "d = \\frac{\\bar{x} - \\mu_0}{s}, \\qquad \\mathrm{Power}(\\delta) = 1 - \\beta = P(\\text{reject } H_0 \\mid \\mu = \\mu_0 + \\delta)",
+      "symbols": [
+        {"symbol": "d", "meaning": "one-sample Cohen's d standardized effect size", "unit": "dimensionless"},
+        {"symbol": "\\delta", "meaning": "true shift away from null mean", "unit": "unit of X"},
+        {"symbol": "\\beta", "meaning": "Type II error probability", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "p^{\\mathrm{Bonf}}_i = \\min(1, m p_i), \\qquad p^{\\mathrm{BH}}_{(i)} = \\min_{j \\ge i}\\!\\left(\\min\\!\\left(1, \\frac{m}{j} p_{(j)}\\right)\\right)",
+      "symbols": [
+        {"symbol": "m", "meaning": "total number of simultaneous hypothesis tests", "unit": "dimensionless"},
+        {"symbol": "p_{(j)}", "meaning": "j-th smallest ordered raw p-value", "unit": "dimensionless"}
+      ]
+    }
+  ],
+  "references": [
+    "wasserstein_lazar_2016_asa",
+    "wasserstein_schirm_lazar_2019",
+    "neyman_pearson_1933_tests",
+    "student_1908_probable_error",
+    "welch_1947_generalization",
+    "cohen_1988_power",
+    "benjamini_hochberg_1995_fdr",
+    "nist_sematech_handbook_2022",
+    "nist_dlmf_2025",
+    "casella_berger_2002",
+    "wasserman_2004_all_of_statistics",
+    "illowsky_dean_2023_openstax",
+    "diez_cetinkaya_barr_2019_openintro",
+    "mit_ocw_1805_2022",
+    "r_core_team_2025_stats"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary scientific research draft; official Core Schema 1.1.0 validator CLI execution on this serialized JSON file is pending.",
+      "Standalone CI execution of packaged examples.py and automated ingestion of test_cases.json are pending engineering integration.",
+      "Independent human scientific review (L3/L4) and formal license clearance are deferred."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "test_cases.json",
+    "examples.py"
+  ]
+}

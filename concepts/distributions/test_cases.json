@@ -1,0 +1,164 @@
+{
+  "concept_id": "statistics.probability.distributions",
+  "version": "0.1.0",
+  "execution_status": "prototype_harness_executed_16_of_16_passed; standalone_json_runner_not_yet_executed",
+  "tolerance_policy": {
+    "exact_discrete_pmf_and_uniform": {"abs_tol": 1e-12, "rel_tol": 1e-12},
+    "special_function_erfc_and_log_gamma": {"abs_tol": 1e-12, "rel_tol": 1e-12},
+    "exact_degenerate_boundaries": {"abs_tol": 1e-15, "rel_tol": 1e-15}
+  },
+  "precision_limitations": [
+    "Poisson CDF summation is finite for integer floor(x); extreme upper tail probabilities 1 - F(x) near 1.0 lose relative precision in binary64.",
+    "Normal CDF uses math.erfc, accurate to ~1e-15 over standard educational z-ranges [-8, 8]."
+  ],
+  "cases": [
+    {
+      "id": "T02_N1_bernoulli_pmf",
+      "category": "normal",
+      "function": "bernoulli_pmf",
+      "input": {"k": 1, "p": 0.85},
+      "expected": 0.85,
+      "analytical_reference": "P(X = 1) = p = 0.85",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T02_N2_binomial_pmf",
+      "category": "normal",
+      "function": "binomial_pmf",
+      "input": {"k": 3, "n": 12, "p": 0.25},
+      "expected": 0.258103609085083,
+      "analytical_reference": "C(12,3)*(1/4)^3*(3/4)^9 = 220 * 19683 / 16777216 (exact Fraction)",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T02_N3_binomial_normalization",
+      "category": "normal",
+      "function": "binomial_cdf",
+      "input": {"x": 12, "n": 12, "p": 0.25},
+      "expected": 1.0,
+      "analytical_reference": "Sum of PMF over k = 0..12 equals 1 by Binomial Theorem",
+      "abs_tol": 1e-14,
+      "rel_tol": 1e-14
+    },
+    {
+      "id": "T02_N4_poisson_pmf",
+      "category": "normal",
+      "function": "poisson_pmf",
+      "input": {"k": 4, "lam": 4.0},
+      "expected": 0.19536681481316454,
+      "analytical_reference": "4^4 * exp(-4) / 24 = (32/3)*exp(-4) (50-digit Decimal)",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T02_N5_uniform_pdf",
+      "category": "normal",
+      "function": "uniform_pdf",
+      "input": {"x": 5.0, "a": 2.0, "b": 10.0},
+      "expected": 0.125,
+      "analytical_reference": "1 / (10 - 2) = 1/8",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T02_N6_normal_cdf",
+      "category": "normal",
+      "function": "normal_cdf",
+      "input": {"x": 56.0, "mu": 50.0, "sigma": 4.0},
+      "expected": 0.9331927987311419,
+      "analytical_reference": "Phi(1.5) verified against 4000-panel Simpson quadrature (diff 5.70e-14)",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T02_B1_degenerate_binomial_p0",
+      "category": "boundary",
+      "function": "binomial_pmf",
+      "input": {"k": 0, "n": 5, "p": 0.0},
+      "expected": 1.0,
+      "analytical_reference": "Point mass at k = 0 when p = 0",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-15
+    },
+    {
+      "id": "T02_B2_degenerate_binomial_p1",
+      "category": "boundary",
+      "function": "binomial_pmf",
+      "input": {"k": 5, "n": 5, "p": 1.0},
+      "expected": 1.0,
+      "analytical_reference": "Point mass at k = n when p = 1",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-15
+    },
+    {
+      "id": "T02_B3_degenerate_binomial_n0",
+      "category": "boundary",
+      "function": "binomial_pmf",
+      "input": {"k": 0, "n": 0, "p": 0.5},
+      "expected": 1.0,
+      "analytical_reference": "Zero trials always yield 0 successes with probability 1",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-15
+    },
+    {
+      "id": "T02_B4_uniform_outside_support",
+      "category": "boundary",
+      "function": "uniform_pdf",
+      "input": {"x": 12.0, "a": 2.0, "b": 10.0},
+      "expected": 0.0,
+      "analytical_reference": "Density is 0 outside [a, b]",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-15
+    },
+    {
+      "id": "T02_I1_invalid_probability",
+      "category": "invalid",
+      "function": "bernoulli_pmf",
+      "input": {"k": 1, "p": 1.5},
+      "expected_exception": "ValueError",
+      "analytical_reference": "p must lie in [0, 1]"
+    },
+    {
+      "id": "T02_I2_negative_n",
+      "category": "invalid",
+      "function": "binomial_pmf",
+      "input": {"k": 1, "n": -3, "p": 0.5},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Trial count n must be >= 0"
+    },
+    {
+      "id": "T02_I3_nonpositive_lambda",
+      "category": "invalid",
+      "function": "poisson_pmf",
+      "input": {"k": 2, "lam": 0.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Poisson rate parameter requires lambda > 0"
+    },
+    {
+      "id": "T02_I4_degenerate_uniform",
+      "category": "invalid",
+      "function": "uniform_pdf",
+      "input": {"x": 5.0, "a": 10.0, "b": 10.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Continuous Uniform PDF undefined when a >= b (division by zero)"
+    },
+    {
+      "id": "T02_I5_nonpositive_sigma",
+      "category": "invalid",
+      "function": "normal_pdf",
+      "input": {"x": 0.0, "mu": 0.0, "sigma": 0.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Normal PDF requires sigma > 0"
+    },
+    {
+      "id": "T02_I6_non_integer_k",
+      "category": "invalid",
+      "function": "binomial_pmf",
+      "input": {"k": 1.5, "n": 10, "p": 0.5},
+      "expected_exception": "TypeError",
+      "analytical_reference": "Discrete count k must be integer"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "concept_id": "statistics.inference.estimation",
+  "version": "0.1.0",
+  "execution_status": "prototype_harness_executed_12_of_12_passed; standalone_json_runner_not_yet_executed",
+  "tolerance_policy": {
+    "t_and_z_confidence_intervals": {"abs_tol": 1e-9, "rel_tol": 1e-9},
+    "student_t_quantiles": {"abs_tol": 1e-10, "rel_tol": 1e-10},
+    "exact_boundaries": {"abs_tol": 1e-15, "rel_tol": 1e-15}
+  },
+  "precision_limitations": [
+    "Student's t quantile uses bracketed bisection over incomplete beta continued fraction (relative bracket tol 1e-14); matches NIST 1.3.6.7.2 to 0.000 rounded error.",
+    "Constant sample data (s = 0) produces a zero-width degenerate t-CI [xbar, xbar]; analysts must verify positive sample variability."
+  ],
+  "cases": [
+    {
+      "id": "T04_N1_t_ci_95_soil_ph",
+      "category": "normal",
+      "function": "confidence_interval_mean_t",
+      "input": {"data": [6.42, 6.58, 6.51, 6.64, 6.49, 6.55, 6.61, 6.47, 6.53, 6.60, 6.52, 6.56], "conf_level": 0.95},
+      "expected": {"lower": 6.499907124899665, "upper": 6.580092875100335},
+      "analytical_reference": "Exact Fraction mean 327/50, svar 219/55000, t_{0.975,11} = 2.2009851601 (NIST 2.201)",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-9
+    },
+    {
+      "id": "T04_N2_student_t_quantile_df11",
+      "category": "normal",
+      "function": "student_t_inv_cdf",
+      "input": {"p": 0.975, "df": 11},
+      "expected": 2.200985160082949,
+      "analytical_reference": "NIST 1.3.6.7.2 reports 2.201; verified via Simpson quadrature",
+      "abs_tol": 1e-10,
+      "rel_tol": 1e-10
+    },
+    {
+      "id": "T04_N3_wilson_score_68_of_100",
+      "category": "normal",
+      "function": "confidence_interval_proportion_wilson",
+      "input": {"k": 68, "n": 100, "conf_level": 0.95},
+      "expected": {"lower": 0.5833738138954763, "upper": 0.763308526750009},
+      "analytical_reference": "Wilson (1927) quadratic root formula with z_{0.975} = 1.959963984540",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-9
+    },
+    {
+      "id": "T04_B1_constant_sample_t_ci",
+      "category": "boundary",
+      "function": "confidence_interval_mean_t",
+      "input": {"data": [5.0, 5.0, 5.0], "conf_level": 0.95},
+      "expected": {"lower": 5.0, "upper": 5.0},
+      "analytical_reference": "s = 0 gives margin 0 around xbar = 5.0",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-15
+    },
+    {
+      "id": "T04_B2_wilson_zero_successes",
+      "category": "boundary",
+      "function": "confidence_interval_proportion_wilson",
+      "input": {"k": 0, "n": 20, "conf_level": 0.95},
+      "expected": {"lower": 0.0, "upper": 0.16112515805281913},
+      "analytical_reference": "Wilson avoids Wald zero-width collapse: upper = z^2 / (n + z^2)",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-9
+    },
+    {
+      "id": "T04_B3_wilson_all_successes",
+      "category": "boundary",
+      "function": "confidence_interval_proportion_wilson",
+      "input": {"k": 20, "n": 20, "conf_level": 0.95},
+      "expected": {"lower": 0.8388748419471809, "upper": 1.0},
+      "analytical_reference": "Symmetry of Wilson interval: lower = n / (n + z^2)",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-9
+    },
+    {
+      "id": "T04_I1_n1_t_ci",
+      "category": "invalid",
+      "function": "confidence_interval_mean_t",
+      "input": {"data": [6.5], "conf_level": 0.95},
+      "expected_exception": "ValueError",
+      "analytical_reference": "n < 2 gives df = 0"
+    },
+    {
+      "id": "T04_I2_conf_level_1",
+      "category": "invalid",
+      "function": "confidence_interval_mean_t",
+      "input": {"data": [6.4, 6.6], "conf_level": 1.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Confidence level must lie strictly in (0, 1)"
+    },
+    {
+      "id": "T04_I3_conf_level_0",
+      "category": "invalid",
+      "function": "confidence_interval_mean_t",
+      "input": {"data": [6.4, 6.6], "conf_level": 0.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Confidence level must lie strictly in (0, 1)"
+    },
+    {
+      "id": "T04_I4_k_exceeds_n",
+      "category": "invalid",
+      "function": "confidence_interval_proportion_wilson",
+      "input": {"k": 25, "n": 20, "conf_level": 0.95},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Successes k cannot exceed trials n"
+    },
+    {
+      "id": "T04_I5_negative_k",
+      "category": "invalid",
+      "function": "confidence_interval_proportion_wilson",
+      "input": {"k": -1, "n": 20, "conf_level": 0.95},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Successes k must be non-negative"
+    },
+    {
+      "id": "T04_I6_zero_df_t_quantile",
+      "category": "invalid",
+      "function": "student_t_inv_cdf",
+      "input": {"p": 0.975, "df": 0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Student's t degrees of freedom require df > 0"
+    }
+  ]
+}

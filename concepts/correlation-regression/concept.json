@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.1.0",
+  "id": "statistics.modeling.correlation-regression",
+  "title": "Correlation and Simple Linear Regression",
+  "domain": "statistics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "statistics.descriptive.summary",
+    "statistics.inference.estimation",
+    "math.functions.linear-functions"
+  ],
+  "learning_objectives": [
+    "Diagnose bivariate relationships graphically via scatter plots and compute sample covariance, Pearson's linear correlation r, and Spearman's monotonic rank correlation rho_s.",
+    "Derive and compute Ordinary Least Squares (OLS) slope, intercept, fitted values, residuals, sum-of-squares decomposition (SST = SSR + SSE), and coefficient of determination R^2.",
+    "Check classical simple linear regression (LINE) assumptions and diagnose outliers, high-leverage points, and influential observations using leverage h_ii and Cook's distance.",
+    "Distinguish interpolation from extrapolation and contrast a confidence interval for the mean response E[Y | x0] against a wider prediction interval for a new individual observation Y_new.",
+    "Distinguish statistical correlation from causation and demonstrate quantitatively how confounding variables produce spurious marginal associations."
+  ],
+  "assumptions": [
+    "Pearson correlation requires paired quantitative observations with strictly positive variance in both X and Y (n >= 2); OLS inference requires n >= 3 and nonzero variance in X (S_xx > 0).",
+    "Classical simple linear regression inference relies on LINE assumptions: Linearity of E[Y | x] = beta_0 + beta_1*x, Independent errors, Normal errors epsilon_i ~ N(0, sigma^2), and Equal error variance (homoscedasticity).",
+    "Prediction intervals depend much more strongly on error normality than confidence intervals for the mean response.",
+    "Observational association (high r or R^2) cannot establish causation without randomized experimental intervention or validated control of confounding variables."
+  ],
+  "equations": [
+    {
+      "latex": "s_{xy} = \\frac{1}{n - 1}\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y}), \\qquad r = \\frac{s_{xy}}{s_x s_y} \\in [-1, 1]",
+      "symbols": [
+        {"symbol": "s_{xy}", "meaning": "sample covariance between X and Y", "unit": "(unit of X)*(unit of Y)"},
+        {"symbol": "r", "meaning": "Pearson product-moment correlation coefficient", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "\\hat{\\beta}_1 = \\frac{S_{xy}}{S_{xx}} = r\\frac{s_y}{s_x}, \\qquad \\hat{\\beta}_0 = \\bar{y} - \\hat{\\beta}_1\\bar{x}",
+      "symbols": [
+        {"symbol": "\\hat{\\beta}_1", "meaning": "OLS estimated slope", "unit": "(unit of Y)/(unit of X)"},
+        {"symbol": "\\hat{\\beta}_0", "meaning": "OLS estimated intercept", "unit": "unit of Y"},
+        {"symbol": "S_{xx}", "meaning": "sum of squared deviations of X (> 0)", "unit": "squared unit of X"}
+      ]
+    },
+    {
+      "latex": "\\mathrm{SST} = \\mathrm{SSR} + \\mathrm{SSE}, \\qquad R^2 = \\frac{\\mathrm{SSR}}{\\mathrm{SST}} = 1 - \\frac{\\mathrm{SSE}}{\\mathrm{SST}} = r^2",
+      "symbols": [
+        {"symbol": "R^2", "meaning": "coefficient of determination in SLR with intercept", "unit": "dimensionless"},
+        {"symbol": "\\mathrm{SSE}", "meaning": "sum of squared residuals sum (y_i - y_hat_i)^2", "unit": "squared unit of Y"}
+      ]
+    },
+    {
+      "latex": "\\hat{y}_0 \\pm t_{1-\\alpha/2,\\,n-2}\\, s_e \\sqrt{\\frac{1}{n} + \\frac{(x_0 - \\bar{x})^2}{S_{xx}}} \\;\\;\\text{(CI)}, \\qquad \\hat{y}_0 \\pm t_{1-\\alpha/2,\\,n-2}\\, s_e \\sqrt{1 + \\frac{1}{n} + \\frac{(x_0 - \\bar{x})^2}{S_{xx}}} \\;\\;\\text{(PI)}",
+      "symbols": [
+        {"symbol": "s_e", "meaning": "residual standard error sqrt(SSE / (n - 2))", "unit": "unit of Y"},
+        {"symbol": "x_0", "meaning": "target predictor value", "unit": "unit of X"}
+      ]
+    },
+    {
+      "latex": "h_{ii} = \\frac{1}{n} + \\frac{(x_i - \\bar{x})^2}{S_{xx}}, \\qquad D_i = \\frac{e_i^2}{2\\,\\mathrm{MSE}} \\cdot \\frac{h_{ii}}{(1 - h_{ii})^2}",
+      "symbols": [
+        {"symbol": "h_{ii}", "meaning": "leverage of observation i", "unit": "dimensionless"},
+        {"symbol": "D_i", "meaning": "Cook's distance for observation i in SLR (p = 2)", "unit": "dimensionless"}
+      ]
+    }
+  ],
+  "references": [
+    "pearson_1896_regression",
+    "spearman_1904_association",
+    "rodgers_nicewander_1988",
+    "anscombe_1973_graphs",
+    "cook_1977_influential",
+    "nist_sematech_handbook_2022",
+    "nist_dlmf_2025",
+    "penn_state_stat501",
+    "casella_berger_2002",
+    "wasserman_2004_all_of_statistics",
+    "illowsky_dean_2023_openstax",
+    "diez_cetinkaya_barr_2019_openintro",
+    "r_core_team_2025_stats"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary scientific research draft; official Core Schema 1.1.0 validator CLI execution on this serialized JSON file is pending.",
+      "Standalone CI execution of packaged examples.py and automated ingestion of test_cases.json are pending engineering integration.",
+      "Independent human scientific review (L3/L4) and formal license clearance are deferred."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "test_cases.json",
+    "examples.py"
+  ]
+}
