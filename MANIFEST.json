@@ -1,0 +1,139 @@
+{
+  "bundle_name": "AZWORXSCIENCE-Statistics-Mission07",
+  "mission": "Mission 07 - Statistics Deep Research",
+  "organization": "AZWORXSCIENCE",
+  "founder": "Muhammad Fahrul Azwar",
+  "target_repository": "https://github.com/AZWORXSCIENCE/statistics",
+  "core_schema_target": "1.1.0",
+  "core_schema_commit": "16d090220a187edf243872b5ce0cd663b1ad7dd5",
+  "generated_date": "2026-12-17",
+  "delivery_format": "Downloadable ZIP archive (AZWORXSCIENCE-Statistics-Mission07.zip) with full directory tree and 53 individual files",
+  "governance_status": {
+    "validation_level": "L0",
+    "version": "0.1.0",
+    "license": "NOASSERTION",
+    "repository_status": "reserved (unchanged; activation requires separate founder approval)",
+    "independent_human_review": "deferred",
+    "formal_license_verification": "deferred",
+    "scientific_certification": "not granted"
+  },
+  "counts": {
+    "concept_packages_expected": 6,
+    "concept_packages_delivered": 6,
+    "concept_files_expected": 48,
+    "concept_files_delivered": 48,
+    "shared_files_expected": 5,
+    "shared_files_delivered": 5,
+    "total_files_expected": 53,
+    "total_files_delivered": 53,
+    "missing_files": 0,
+    "incomplete_files": 0
+  },
+  "verification_summary": {
+    "prototype_computations_executed": true,
+    "prototype_runtime": "Python 3.11.8 pure stdlib (Linux x86_64)",
+    "prototype_tests_passed": "82/82",
+    "packaged_json_syntax_and_python_compile_checked": true,
+    "standalone_ci_test_runner_executed": false,
+    "core_validator_cli_executed_on_final_json": false,
+    "r_cross_check_executed": false
+  },
+  "shared_files": [
+    "AZWORXSCIENCE-Statistics-Mission07/RESEARCH_SUMMARY.md",
+    "AZWORXSCIENCE-Statistics-Mission07/CONCEPT_DEPENDENCIES.json",
+    "AZWORXSCIENCE-Statistics-Mission07/SOURCE_REGISTRY.json",
+    "AZWORXSCIENCE-Statistics-Mission07/REFERENCES.bib",
+    "AZWORXSCIENCE-Statistics-Mission07/MANIFEST.json"
+  ],
+  "concept_packages": [
+    {
+      "id": "statistics.descriptive.summary",
+      "directory": "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/summary/",
+      "files": [
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/summary/concept.json",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/summary/theory.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/summary/learn.id.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/summary/derivation.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/summary/examples.py",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/summary/test_cases.json",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/summary/references.bib",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/summary/evidence.md"
+      ]
+    },
+    {
+      "id": "statistics.probability.distributions",
+      "directory": "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/distributions/",
+      "files": [
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/distributions/concept.json",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/distributions/theory.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/distributions/learn.id.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/distributions/derivation.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/distributions/examples.py",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/distributions/test_cases.json",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/distributions/references.bib",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/distributions/evidence.md"
+      ]
+    },
+    {
+      "id": "statistics.inference.sampling",
+      "directory": "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/sampling/",
+      "files": [
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/sampling/concept.json",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/sampling/theory.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/sampling/learn.id.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/sampling/derivation.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/sampling/examples.py",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/sampling/test_cases.json",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/sampling/references.bib",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/sampling/evidence.md"
+      ]
+    },
+    {
+      "id": "statistics.inference.estimation",
+      "directory": "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/estimation/",
+      "files": [
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/estimation/concept.json",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/estimation/theory.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/estimation/learn.id.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/estimation/derivation.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/estimation/examples.py",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/estimation/test_cases.json",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/estimation/references.bib",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/estimation/evidence.md"
+      ]
+    },
+    {
+      "id": "statistics.inference.hypothesis-tests",
+      "directory": "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/hypothesis-tests/",
+      "files": [
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/hypothesis-tests/concept.json",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/hypothesis-tests/theory.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/hypothesis-tests/learn.id.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/hypothesis-tests/derivation.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/hypothesis-tests/examples.py",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/hypothesis-tests/test_cases.json",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/hypothesis-tests/references.bib",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/hypothesis-tests/evidence.md"
+      ]
+    },
+    {
+      "id": "statistics.modeling.correlation-regression",
+      "directory": "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/correlation-regression/",
+      "files": [
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/correlation-regression/concept.json",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/correlation-regression/theory.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/correlation-regression/learn.id.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/correlation-regression/derivation.md",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/correlation-regression/examples.py",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/correlation-regression/test_cases.json",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/correlation-regression/references.bib",
+        "AZWORXSCIENCE-Statistics-Mission07/statistics/concepts/correlation-regression/evidence.md"
+      ]
+    }
+  ],
+  "missing_or_deferred_engineering_artifacts": [
+    "Execution logs from AZWORXSCIENCE/core/validator.py against concept.schema.v1.1.0.json",
+    "Automated CI pytest/unittest execution logs on extracted examples.py and test_cases.json files",
+    "Independent human scientific review records (L3/L4) and formal license clearance"
+  ]
+}

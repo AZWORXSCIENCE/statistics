@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.1.0",
+  "id": "statistics.inference.sampling",
+  "title": "Sampling and Sampling Distributions",
+  "domain": "statistics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "statistics.probability.distributions"
+  ],
+  "learning_objectives": [
+    "Distinguish fixed population parameters from random sample statistics and differentiate the distribution of individual observations from the sampling distribution of a statistic.",
+    "Compare simple random sampling (SRS), stratified sampling, systematic sampling, and cluster sampling with respect to precision, operational design, and variance behavior.",
+    "Identify sampling bias and selection bias and explain why increasing sample size reduces random sampling variability but cannot cure systematic bias.",
+    "Compute the standard error of the sample mean both with replacement (infinite-population model) and without replacement using the finite population correction (FPC).",
+    "State, apply, and verify the assumptions and limitations of the Law of Large Numbers (LLN) and the Central Limit Theorem (CLT)."
+  ],
+  "assumptions": [
+    "Probability sampling assigns every population unit a known, strictly positive inclusion probability via an objective randomization mechanism.",
+    "Standard error SE(Xbar) = sigma / sqrt(n) assumes independent observations with identical finite variance sigma^2; finite-population sampling without replacement multiplies by the finite population correction sqrt((N - n) / (N - 1)).",
+    "The classical Lindeberg-Levy Central Limit Theorem assumes i.i.d. observations with finite variance 0 < sigma^2 < infinity and yields an asymptotic normal approximation as n grows.",
+    "When observations are correlated (e.g., time series autocorrelation or homogeneous clusters) or drawn from infinite-variance distributions (e.g., Cauchy), standard i.i.d. SE and CLT formulas fail."
+  ],
+  "equations": [
+    {
+      "latex": "\\mathrm{SE}(\\bar{X}) = \\frac{\\sigma}{\\sqrt{n}}",
+      "symbols": [
+        {"symbol": "\\mathrm{SE}(\\bar{X})", "meaning": "standard error of the sample mean (i.i.d. / with replacement)", "unit": "same as X"},
+        {"symbol": "\\sigma", "meaning": "population standard deviation", "unit": "same as X"},
+        {"symbol": "n", "meaning": "sample size (n >= 1)", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "\\mathrm{SE}_{\\mathrm{WOR}}(\\bar{X}) = \\frac{\\sigma}{\\sqrt{n}} \\sqrt{\\frac{N - n}{N - 1}}",
+      "symbols": [
+        {"symbol": "\\mathrm{SE}_{\\mathrm{WOR}}(\\bar{X})", "meaning": "finite-population SRS standard error without replacement", "unit": "same as X"},
+        {"symbol": "N", "meaning": "finite population size (N >= n >= 1)", "unit": "dimensionless"},
+        {"symbol": "\\sigma", "meaning": "finite-population standard deviation (divisor N)", "unit": "same as X"}
+      ]
+    },
+    {
+      "latex": "P\\!\\left(|\\bar{X}_n - \\mu| \\ge \\varepsilon\\right) \\le \\frac{\\sigma^2}{n\\varepsilon^2} \\xrightarrow{n\\to\\infty} 0",
+      "symbols": [
+        {"symbol": "\\bar{X}_n", "meaning": "sample mean of n i.i.d. observations", "unit": "same as X"},
+        {"symbol": "\\mu", "meaning": "population mean", "unit": "same as X"},
+        {"symbol": "\\varepsilon", "meaning": "any positive error threshold (epsilon > 0)", "unit": "same as X"}
+      ]
+    },
+    {
+      "latex": "Z_n = \\frac{\\bar{X}_n - \\mu}{\\sigma / \\sqrt{n}} \\xrightarrow{d} \\mathcal{N}(0, 1) \\quad (n \\to \\infty)",
+      "symbols": [
+        {"symbol": "Z_n", "meaning": "standardized sample mean", "unit": "dimensionless"},
+        {"symbol": "\\mathcal{N}(0, 1)", "meaning": "standard normal distribution", "unit": "dimensionless"}
+      ]
+    }
+  ],
+  "references": [
+    "cochran_1977_sampling",
+    "casella_berger_2002",
+    "wasserman_2004_all_of_statistics",
+    "nist_sematech_handbook_2022",
+    "illowsky_dean_2023_openstax",
+    "diez_cetinkaya_barr_2019_openintro",
+    "mit_ocw_1805_2022"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary scientific research draft; official Core Schema 1.1.0 validator CLI execution on this serialized JSON file is pending.",
+      "Standalone CI execution of packaged examples.py and automated ingestion of test_cases.json are pending engineering integration.",
+      "Independent human scientific review (L3/L4) and formal license clearance are deferred."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "test_cases.json",
+    "examples.py"
+  ]
+}

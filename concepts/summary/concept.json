@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.1.0",
+  "id": "statistics.descriptive.summary",
+  "title": "Descriptive Statistics",
+  "domain": "statistics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "math.algebra.linear-equations"
+  ],
+  "learning_objectives": [
+    "Distinguish populations from samples, qualitative from quantitative variables, discrete from continuous data, and the four Stevens levels of measurement.",
+    "Construct and interpret frequency distributions, histograms (frequency and density normalizations), and Tukey box plots.",
+    "Compute and compare location statistics (arithmetic mean, median, mode), spread statistics (range, interquartile range, population and sample variance, standard deviation), percentiles, quartiles, and skewness.",
+    "Explain mathematically why sample variance uses the n - 1 Bessel denominator to achieve unbiased estimation of population variance under i.i.d. sampling.",
+    "Diagnose exploratory outliers via 1.5*IQR fences and recognize fundamental limitations of summary statistics when shape, skewness, or multimodality is hidden."
+  ],
+  "assumptions": [
+    "Quantitative numerical summaries (mean, variance, standard deviation, skewness) require at least interval-scale measurements; ratios of values require a ratio scale with a true zero.",
+    "Unbiasedness of sample variance s^2 with denominator n - 1 assumes independent, identically distributed (i.i.d.) sampling from a population with finite variance sigma^2.",
+    "Sample variance requires n >= 2; moment skewness requires n >= 2 and nonzero variance; adjusted Fisher-Pearson skewness G1 requires n >= 3 and nonzero variance.",
+    "Quantile and quartile values depend on the interpolation algorithm; this concept adopts Hyndman and Fan (1996) Type 7 linear interpolation as its computational default."
+  ],
+  "equations": [
+    {
+      "latex": "\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_i",
+      "symbols": [
+        {"symbol": "\\bar{x}", "meaning": "sample arithmetic mean", "unit": "same as x"},
+        {"symbol": "n", "meaning": "sample size (n >= 1)", "unit": "dimensionless"},
+        {"symbol": "x_i", "meaning": "i-th observed data value", "unit": "measurement unit of X"}
+      ]
+    },
+    {
+      "latex": "\\sigma^2 = \\frac{1}{N} \\sum_{i=1}^{N} (x_i - \\mu)^2",
+      "symbols": [
+        {"symbol": "\\sigma^2", "meaning": "population variance", "unit": "squared unit of X"},
+        {"symbol": "N", "meaning": "finite population size (N >= 1)", "unit": "dimensionless"},
+        {"symbol": "\\mu", "meaning": "population arithmetic mean", "unit": "same as x"}
+      ]
+    },
+    {
+      "latex": "s^2 = \\frac{1}{n - 1} \\sum_{i=1}^{n} (x_i - \\bar{x})^2",
+      "symbols": [
+        {"symbol": "s^2", "meaning": "Bessel-corrected sample variance", "unit": "squared unit of X"},
+        {"symbol": "n", "meaning": "sample size (n >= 2)", "unit": "dimensionless"},
+        {"symbol": "\\bar{x}", "meaning": "sample arithmetic mean", "unit": "same as x"}
+      ]
+    },
+    {
+      "latex": "\\mathrm{IQR} = Q_3 - Q_1",
+      "symbols": [
+        {"symbol": "\\mathrm{IQR}", "meaning": "interquartile range", "unit": "same as x"},
+        {"symbol": "Q_3", "meaning": "third quartile (75th percentile)", "unit": "same as x"},
+        {"symbol": "Q_1", "meaning": "first quartile (25th percentile)", "unit": "same as x"}
+      ]
+    },
+    {
+      "latex": "g_1 = \\frac{\\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\bar{x})^3}{\\left[\\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\bar{x})^2\\right]^{3/2}}, \\quad G_1 = \\frac{\\sqrt{n(n-1)}}{n-2} g_1",
+      "symbols": [
+        {"symbol": "g_1", "meaning": "moment skewness coefficient (NIST 1.3.5.11)", "unit": "dimensionless"},
+        {"symbol": "G_1", "meaning": "adjusted Fisher-Pearson sample skewness (n >= 3)", "unit": "dimensionless"},
+        {"symbol": "n", "meaning": "number of observations", "unit": "dimensionless"}
+      ]
+    }
+  ],
+  "references": [
+    "nist_sematech_handbook_2022",
+    "illowsky_dean_2023_openstax",
+    "diez_cetinkaya_barr_2019_openintro",
+    "stevens_1946_scales",
+    "tukey_1977_eda",
+    "hyndman_fan_1996_quantiles",
+    "freedman_diaconis_1981_histogram",
+    "casella_berger_2002",
+    "anscombe_1973_graphs",
+    "r_core_team_2025_stats"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary scientific research draft; official Core Schema 1.1.0 validator CLI execution on this serialized JSON file is pending.",
+      "Standalone CI execution of packaged examples.py and automated ingestion of test_cases.json are pending engineering integration.",
+      "Independent human scientific review (L3/L4) and formal license clearance are deferred."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "test_cases.json",
+    "examples.py"
+  ]
+}

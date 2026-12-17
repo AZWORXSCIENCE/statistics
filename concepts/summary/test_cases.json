@@ -1,0 +1,165 @@
+{
+  "concept_id": "statistics.descriptive.summary",
+  "version": "0.1.0",
+  "execution_status": "prototype_harness_executed_16_of_16_passed; standalone_json_runner_not_yet_executed",
+  "tolerance_policy": {
+    "exact_rational_metrics": {"abs_tol": 1e-12, "rel_tol": 1e-12},
+    "floating_point_moments_and_skewness": {"abs_tol": 1e-11, "rel_tol": 1e-11},
+    "exact_zero_boundaries": {"abs_tol": 1e-15, "rel_tol": 1e-15}
+  },
+  "precision_limitations": [
+    "IEEE 754 binary64 arithmetic introduces ~1e-16 rounding error in sums of squares and cube roots; math.fsum minimizes drift.",
+    "Quantile values depend strictly on Hyndman & Fan (1996) Type 7 interpolation.",
+    "String token 'NaN' in JSON represents IEEE 754 float('nan') for strict RFC 8259 JSON compatibility."
+  ],
+  "cases": [
+    {
+      "id": "T01_N1_mean",
+      "category": "normal",
+      "function": "arithmetic_mean",
+      "input": {"data": [12.0, 14.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0, 25.0]},
+      "expected": 17.0,
+      "analytical_reference": "170 / 10 = 17 (exact Fraction)",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T01_N2_median",
+      "category": "normal",
+      "function": "median",
+      "input": {"data": [12.0, 14.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0, 25.0]},
+      "expected": 16.5,
+      "analytical_reference": "(16 + 17) / 2 = 33/2",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T01_N3_pop_variance",
+      "category": "normal",
+      "function": "variance",
+      "input": {"data": [12.0, 14.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0, 25.0], "ddof": 0},
+      "expected": 12.6,
+      "analytical_reference": "126 / 10 = 63/5 (exact Fraction)",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T01_N4_sample_variance",
+      "category": "normal",
+      "function": "variance",
+      "input": {"data": [12.0, 14.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0, 25.0], "ddof": 1},
+      "expected": 14.0,
+      "analytical_reference": "126 / 9 = 14 (exact Fraction)",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T01_N5_iqr_type7",
+      "category": "normal",
+      "function": "tukey_boxplot_summary.iqr",
+      "input": {"data": [12.0, 14.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0, 25.0]},
+      "expected": 4.5,
+      "analytical_reference": "Type 7: Q3=18.75, Q1=14.25, IQR=4.5",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T01_N6_skew_g1_outlier",
+      "category": "normal",
+      "function": "skewness_moment_g1",
+      "input": {"data": [10.0, 11.0, 12.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 42.0]},
+      "expected": 2.4389309956572826,
+      "analytical_reference": "50-digit Decimal exact ratio m3 / m2^(3/2)",
+      "abs_tol": 1e-11,
+      "rel_tol": 1e-11
+    },
+    {
+      "id": "T01_N7_skew_G1_outlier",
+      "category": "normal",
+      "function": "skewness_adjusted_G1",
+      "input": {"data": [10.0, 11.0, 12.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 42.0]},
+      "expected": 2.842191564802482,
+      "analytical_reference": "sqrt(11*10)/9 * g1 (50-digit Decimal)",
+      "abs_tol": 1e-11,
+      "rel_tol": 1e-11
+    },
+    {
+      "id": "T01_B1_single_element_pop_var",
+      "category": "boundary",
+      "function": "variance",
+      "input": {"data": [7.5], "ddof": 0},
+      "expected": 0.0,
+      "analytical_reference": "Single-point population has zero dispersion",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-15
+    },
+    {
+      "id": "T01_B2_symmetric_zero_skewness",
+      "category": "boundary",
+      "function": "skewness_moment_g1",
+      "input": {"data": [2.0, 4.0, 6.0, 8.0, 10.0]},
+      "expected": 0.0,
+      "analytical_reference": "Symmetric arithmetic progression has m3 = 0",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-15
+    },
+    {
+      "id": "T01_B3_constant_sample_variance",
+      "category": "boundary",
+      "function": "variance",
+      "input": {"data": [5.0, 5.0, 5.0], "ddof": 1},
+      "expected": 0.0,
+      "analytical_reference": "Zero deviations for constant sample (n >= 2)",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-15
+    },
+    {
+      "id": "T01_I1_empty_data",
+      "category": "invalid",
+      "function": "arithmetic_mean",
+      "input": {"data": []},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Mean undefined for n = 0"
+    },
+    {
+      "id": "T01_I2_n1_sample_variance",
+      "category": "invalid",
+      "function": "variance",
+      "input": {"data": [7.5], "ddof": 1},
+      "expected_exception": "ValueError",
+      "analytical_reference": "n - 1 = 0 causes division by zero"
+    },
+    {
+      "id": "T01_I3_constant_skewness",
+      "category": "invalid",
+      "function": "skewness_moment_g1",
+      "input": {"data": [5.0, 5.0, 5.0]},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Zero standard deviation in denominator"
+    },
+    {
+      "id": "T01_I4_n2_adjusted_skewness",
+      "category": "invalid",
+      "function": "skewness_adjusted_G1",
+      "input": {"data": [1.0, 2.0]},
+      "expected_exception": "ValueError",
+      "analytical_reference": "n - 2 = 0 causes division by zero"
+    },
+    {
+      "id": "T01_I5_nan_input",
+      "category": "invalid",
+      "function": "arithmetic_mean",
+      "input": {"data": [1.0, "NaN"]},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Non-finite IEEE 754 NaN rejected"
+    },
+    {
+      "id": "T01_I6_out_of_range_quantile_prob",
+      "category": "invalid",
+      "function": "quantile_type7",
+      "input": {"data": [12.0, 14.0, 14.0, 15.0, 16.0], "p": 1.2},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Quantile probability must lie in [0, 1]"
+    }
+  ]
+}

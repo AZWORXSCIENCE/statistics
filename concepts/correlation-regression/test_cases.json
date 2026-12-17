@@ -1,0 +1,147 @@
+{
+  "concept_id": "statistics.modeling.correlation-regression",
+  "version": "0.1.0",
+  "execution_status": "prototype_harness_executed_14_of_14_passed; standalone_json_runner_not_yet_executed",
+  "tolerance_policy": {
+    "ols_coefficients_and_r2": {"abs_tol": 1e-12, "rel_tol": 1e-12},
+    "correlations": {"abs_tol": 1e-12, "rel_tol": 1e-12},
+    "exact_boundaries": {"abs_tol": 1e-15, "rel_tol": 1e-15}
+  },
+  "precision_limitations": [
+    "Pearson correlation output is clamped to [-1.0, 1.0] to prevent +/-1.0000000000000002 IEEE 754 drift on perfectly collinear inputs.",
+    "Exact linear fit with nonzero slope (SSE = 0) yields SE(b1) = 0 and infinite t-statistic with p-value 0.0; constant y yields t = 0.0 and p = 1.0.",
+    "String token 'Inf' in JSON represents IEEE 754 float('inf') for strict RFC 8259 JSON compatibility."
+  ],
+  "cases": [
+    {
+      "id": "T06_N1_ols_slope",
+      "category": "normal",
+      "function": "simple_linear_regression.b1",
+      "input": {"x": [2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0], "y": [5.1, 8.9, 13.2, 16.8, 21.3, 24.7, 29.1, 32.9]},
+      "expected": 1.9916666666666667,
+      "analytical_reference": "Exact Fraction 239 / 120",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T06_N2_ols_intercept",
+      "category": "normal",
+      "function": "simple_linear_regression.b0",
+      "input": {"x": [2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0], "y": [5.1, 8.9, 13.2, 16.8, 21.3, 24.7, 29.1, 32.9]},
+      "expected": 1.075,
+      "analytical_reference": "Exact Fraction 43 / 40",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T06_N3_ols_r2",
+      "category": "normal",
+      "function": "simple_linear_regression.r2",
+      "input": {"x": [2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0], "y": [5.1, 8.9, 13.2, 16.8, 21.3, 24.7, 29.1, 32.9]},
+      "expected": 0.9995675216239188,
+      "analytical_reference": "Exact Fraction SSR / SST = 666.4116666... / 666.7",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T06_N4_r2_equals_pearson_squared",
+      "category": "normal",
+      "function": "pearson_correlation^2 == r2",
+      "input": {"x": [2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0], "y": [5.1, 8.9, 13.2, 16.8, 21.3, 24.7, 29.1, 32.9]},
+      "expected": 0.9995675216239188,
+      "analytical_reference": "Exact SLR identity R^2 = r^2",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T06_N5_spearman_monotonic_exponential",
+      "category": "normal",
+      "function": "spearman_correlation",
+      "input": {"x": [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0], "y": [1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0]},
+      "expected": 1.0,
+      "analytical_reference": "Strictly increasing nonlinear mapping has exact Spearman rho = 1.0",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T06_N6_spearman_with_ties",
+      "category": "normal",
+      "function": "spearman_correlation",
+      "input": {"x": [1.0, 2.0, 2.0, 4.0, 5.0], "y": [10.0, 20.0, 30.0, 40.0, 50.0]},
+      "expected": 0.9746794344808963,
+      "analytical_reference": "Pearson correlation on average ranks [1, 2.5, 2.5, 4, 5] vs [1, 2, 3, 4, 5] = sqrt(19/20)",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "T06_B1_symmetric_quadratic_zero_r",
+      "category": "boundary",
+      "function": "pearson_correlation",
+      "input": {"x": [-3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0], "y": [9.0, 4.0, 1.0, 0.0, 1.0, 4.0, 9.0]},
+      "expected": 0.0,
+      "analytical_reference": "Odd symmetry of x*(x^2 - ybar) gives S_xy = 0 despite exact deterministic relationship",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-15
+    },
+    {
+      "id": "T06_B2_exact_noiseless_line",
+      "category": "boundary",
+      "function": "simple_linear_regression",
+      "input": {"x": [1.0, 2.0, 3.0, 4.0], "y": [3.0, 5.0, 7.0, 9.0]},
+      "expected": {"b0": 1.0, "b1": 2.0, "sse": 0.0, "r2": 1.0},
+      "analytical_reference": "Exact affine line y = 1 + 2x",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-15
+    },
+    {
+      "id": "T06_B3_perfect_negative_correlation",
+      "category": "boundary",
+      "function": "pearson_correlation",
+      "input": {"x": [1.0, 2.0, 3.0], "y": [9.0, 6.0, 3.0]},
+      "expected": -1.0,
+      "analytical_reference": "Exact negative affine relationship",
+      "abs_tol": 1e-15,
+      "rel_tol": 1e-15
+    },
+    {
+      "id": "T06_I1_constant_x_ols",
+      "category": "invalid",
+      "function": "simple_linear_regression",
+      "input": {"x": [5.0, 5.0, 5.0], "y": [1.0, 2.0, 3.0]},
+      "expected_exception": "ValueError",
+      "analytical_reference": "S_xx = 0 causes division by zero in b1"
+    },
+    {
+      "id": "T06_I2_constant_y_pearson",
+      "category": "invalid",
+      "function": "pearson_correlation",
+      "input": {"x": [1.0, 2.0, 3.0], "y": [4.0, 4.0, 4.0]},
+      "expected_exception": "ValueError",
+      "analytical_reference": "S_yy = 0 causes division by zero in r"
+    },
+    {
+      "id": "T06_I3_n2_ols_inference_insufficient_df",
+      "category": "invalid",
+      "function": "simple_linear_regression",
+      "input": {"x": [1.0, 2.0], "y": [3.0, 5.0]},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Residual df = n - 2 = 0 requires n >= 3"
+    },
+    {
+      "id": "T06_I4_length_mismatch",
+      "category": "invalid",
+      "function": "simple_linear_regression",
+      "input": {"x": [1.0, 2.0, 3.0], "y": [1.0, 2.0]},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Paired observations require len(x) == len(y)"
+    },
+    {
+      "id": "T06_I5_infinite_value",
+      "category": "invalid",
+      "function": "pearson_correlation",
+      "input": {"x": [1.0, "Inf"], "y": [1.0, 2.0]},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Non-finite values rejected"
+    }
+  ]
+}

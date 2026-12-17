@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.1.0",
+  "id": "statistics.inference.estimation",
+  "title": "Estimation and Confidence Intervals",
+  "domain": "statistics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "statistics.inference.sampling"
+  ],
+  "learning_objectives": [
+    "Distinguish point estimators from interval estimators and evaluate estimators via bias, variance, mean squared error (MSE = Variance + Bias^2), and consistency.",
+    "Distinguish estimator uncertainty (standard error) from individual observation variability (standard deviation).",
+    "Explain why Student's t-distribution arises when population standard deviation sigma is unknown and verify its degrees-of-freedom and moment-existence properties.",
+    "Construct and interpret confidence intervals for a population mean (known-sigma z-interval and unknown-sigma t-interval) and for a population proportion (Wald vs. Wilson score interval).",
+    "State the exact frequentist long-run coverage interpretation of confidence intervals without misinterpreting a computed interval as a probability statement about a fixed unknown parameter."
+  ],
+  "assumptions": [
+    "Exact finite-sample Student's t confidence intervals assume i.i.d. random sampling from a Normal(mu, sigma^2) population with sample size n >= 2; for non-normal populations with finite variance, validity is asymptotic via the CLT and Slutsky's theorem.",
+    "Known-sigma z-intervals assume sigma > 0 is known exactly from external calibration or theory.",
+    "Wald proportion intervals require large n with both n*p_hat and n*(1-p_hat) sufficiently large and collapse to zero width at p_hat in {0, 1}; the Wilson score interval maintains far superior coverage across small n and boundary proportions.",
+    "Confidence levels 1 - alpha must lie strictly in (0, 1) and describe repeated-sampling procedural coverage, assuming zero systematic sampling bias."
+  ],
+  "equations": [
+    {
+      "latex": "\\mathrm{MSE}(\\hat{\\theta}) = E\\!\\left[(\\hat{\\theta} - \\theta)^2\\right] = \\mathrm{Var}(\\hat{\\theta}) + \\left[\\mathrm{Bias}(\\hat{\\theta})\\right]^2",
+      "symbols": [
+        {"symbol": "\\mathrm{MSE}(\\hat{\\theta})", "meaning": "mean squared error of point estimator", "unit": "squared unit of theta"},
+        {"symbol": "\\mathrm{Var}(\\hat{\\theta})", "meaning": "variance of the estimator", "unit": "squared unit of theta"},
+        {"symbol": "\\mathrm{Bias}(\\hat{\\theta})", "meaning": "E[theta_hat] - theta", "unit": "unit of theta"}
+      ]
+    },
+    {
+      "latex": "f_T(t; \\nu) = \\frac{\\Gamma\\!\\left(\\frac{\\nu + 1}{2}\\right)}{\\sqrt{\\nu\\pi}\\,\\Gamma\\!\\left(\\frac{\\nu}{2}\\right)} \\left(1 + \\frac{t^2}{\\nu}\\right)^{-(\\nu + 1)/2}",
+      "symbols": [
+        {"symbol": "t", "meaning": "Student's t variate", "unit": "dimensionless"},
+        {"symbol": "\\nu", "meaning": "degrees of freedom (nu > 0)", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "\\bar{x} \\pm t_{1 - \\alpha/2,\\, n - 1} \\frac{s}{\\sqrt{n}}",
+      "symbols": [
+        {"symbol": "\\bar{x}", "meaning": "sample mean", "unit": "unit of X"},
+        {"symbol": "t_{1 - \\alpha/2,\\, n - 1}", "meaning": "upper (1 - alpha/2) quantile of Student's t with n - 1 df", "unit": "dimensionless"},
+        {"symbol": "s / \\sqrt{n}", "meaning": "estimated standard error of the mean", "unit": "unit of X"}
+      ]
+    },
+    {
+      "latex": "\\frac{\\hat{p} + \\frac{z^2}{2n} \\pm z\\sqrt{\\frac{\\hat{p}(1 - \\hat{p})}{n} + \\frac{z^2}{4n^2}}}{1 + \\frac{z^2}{n}}",
+      "symbols": [
+        {"symbol": "\\hat{p}", "meaning": "sample proportion k / n", "unit": "dimensionless"},
+        {"symbol": "z", "meaning": "standard normal critical value z_{1 - alpha/2}", "unit": "dimensionless"},
+        {"symbol": "n", "meaning": "number of Bernoulli trials (n >= 1)", "unit": "dimensionless"}
+      ]
+    }
+  ],
+  "references": [
+    "neyman_1937_estimation",
+    "student_1908_probable_error",
+    "wilson_1927_probable_inference",
+    "agresti_coull_1998_binomial",
+    "nist_sematech_handbook_2022",
+    "nist_dlmf_2025",
+    "casella_berger_2002",
+    "wasserman_2004_all_of_statistics",
+    "illowsky_dean_2023_openstax",
+    "diez_cetinkaya_barr_2019_openintro",
+    "mit_ocw_1805_2022",
+    "r_core_team_2025_stats"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary scientific research draft; official Core Schema 1.1.0 validator CLI execution on this serialized JSON file is pending.",
+      "Standalone CI execution of packaged examples.py and automated ingestion of test_cases.json are pending engineering integration.",
+      "Independent human scientific review (L3/L4) and formal license clearance are deferred."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "test_cases.json",
+    "examples.py"
+  ]
+}

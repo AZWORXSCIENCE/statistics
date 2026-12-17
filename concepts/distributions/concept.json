@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.1.0",
+  "id": "statistics.probability.distributions",
+  "title": "Probability Distributions",
+  "domain": "statistics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "math.probability.discrete-intro",
+    "statistics.descriptive.summary"
+  ],
+  "learning_objectives": [
+    "Define discrete and continuous random variables along with their support, probability mass functions (PMFs), probability density functions (PDFs), and cumulative distribution functions (CDFs).",
+    "Verify normalization axioms and interpret expected value and variance as theoretical population moments.",
+    "Formulate, compute, and interpret probabilities and moments for Bernoulli, Binomial, Poisson, Continuous Uniform, Normal, and Standard Normal distributions.",
+    "Apply z-score standardization to map any Normal(mu, sigma^2) random variable to Standard Normal Z ~ N(0, 1).",
+    "Evaluate the modeling assumptions, parameter domains, limiting relationships, and scientific limitations of each foundational distribution."
+  ],
+  "assumptions": [
+    "Discrete PMFs satisfy p(x) >= 0 and sum over support equals 1; continuous PDFs satisfy f(x) >= 0 and integral over (-inf, inf) equals 1, with P(X = x) = 0 at single points.",
+    "Binomial(n, p) assumes a fixed integer number of independent trials n >= 0 with constant success probability p in [0, 1].",
+    "Poisson(lambda) assumes events occur independently at a constant mean rate lambda > 0 with negligible probability of simultaneous occurrences (no overdispersion).",
+    "Continuous Uniform(a, b) requires finite bounds a < b; Normal(mu, sigma^2) requires finite real mu and strictly positive sigma > 0."
+  ],
+  "equations": [
+    {
+      "latex": "E[X] = \\sum_{x} x p_X(x) \\;\\;\\text{or}\\;\\; \\int_{-\\infty}^{\\infty} x f_X(x)\\,dx, \\quad \\mathrm{Var}(X) = E[X^2] - (E[X])^2",
+      "symbols": [
+        {"symbol": "E[X]", "meaning": "expected value (theoretical mean)", "unit": "unit of X"},
+        {"symbol": "\\mathrm{Var}(X)", "meaning": "theoretical variance", "unit": "squared unit of X"},
+        {"symbol": "p_X(x), f_X(x)", "meaning": "PMF (discrete) or PDF (continuous)", "unit": "dimensionless (PMF) or 1/unit of X (PDF)"}
+      ]
+    },
+    {
+      "latex": "P(X = k) = \\binom{n}{k} p^k (1 - p)^{n-k}, \\quad k \\in \\{0, 1, \\dots, n\\}",
+      "symbols": [
+        {"symbol": "n", "meaning": "number of independent Bernoulli trials", "unit": "dimensionless"},
+        {"symbol": "k", "meaning": "number of observed successes", "unit": "dimensionless"},
+        {"symbol": "p", "meaning": "single-trial success probability", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "P(X = k) = \\frac{\\lambda^k e^{-\\lambda}}{k!}, \\quad k \\in \\{0, 1, 2, \\dots\\}",
+      "symbols": [
+        {"symbol": "\\lambda", "meaning": "expected event rate per interval (lambda > 0)", "unit": "events per interval"},
+        {"symbol": "k", "meaning": "non-negative integer event count", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "f(x) = \\frac{1}{b - a} \\;\\; (a \\le x \\le b), \\quad E[X] = \\frac{a + b}{2}, \\quad \\mathrm{Var}(X) = \\frac{(b - a)^2}{12}",
+      "symbols": [
+        {"symbol": "a", "meaning": "lower support endpoint", "unit": "unit of X"},
+        {"symbol": "b", "meaning": "upper support endpoint (b > a)", "unit": "unit of X"}
+      ]
+    },
+    {
+      "latex": "f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} \\exp\\!\\left(-\\frac{(x - \\mu)^2}{2\\sigma^2}\\right), \\quad Z = \\frac{X - \\mu}{\\sigma} \\sim \\mathcal{N}(0, 1)",
+      "symbols": [
+        {"symbol": "\\mu", "meaning": "normal location parameter (mean)", "unit": "unit of X"},
+        {"symbol": "\\sigma", "meaning": "normal scale parameter (standard deviation, sigma > 0)", "unit": "unit of X"},
+        {"symbol": "Z", "meaning": "standardized normal random variable", "unit": "dimensionless"}
+      ]
+    }
+  ],
+  "references": [
+    "nist_sematech_handbook_2022",
+    "illowsky_dean_2023_openstax",
+    "diez_cetinkaya_barr_2019_openintro",
+    "casella_berger_2002",
+    "wasserman_2004_all_of_statistics",
+    "mit_ocw_1805_2022",
+    "r_core_team_2025_stats"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary scientific research draft; official Core Schema 1.1.0 validator CLI execution on this serialized JSON file is pending.",
+      "Standalone CI execution of packaged examples.py and automated ingestion of test_cases.json are pending engineering integration.",
+      "Independent human scientific review (L3/L4) and formal license clearance are deferred."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "test_cases.json",
+    "examples.py"
+  ]
+}
