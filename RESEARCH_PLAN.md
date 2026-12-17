@@ -1,6 +1,6 @@
 # Mission 07 — Statistics batch research readiness
 
-Reserved repository. The founder requested preparation for one Gemini Deep Research handoff across five Fundamental Sciences. This is a scope proposal only; no activation or scientific content, data, code, workflows, licenses or releases. Explicit activation approval and the central registry change are required before implementation.
+Founder-approved draft-only scope under [Decision 0004](https://github.com/AZWORXSCIENCE/science/blob/6a3fed786834901d25ef646458331cd5377fcde4/decisions/0004-fundamental-sciences-draft-activation.md); merged Core pinned at [Core 1.1.0](https://github.com/AZWORXSCIENCE/core/tree/e4df870760fdefb39745a0663983d85fba404466). The owner supplied the six-concept Gemini research handoff. Only scoped integration of those concepts, structural/computational validation and safe bounded educational models are authorized. All records remain L0 / NOASSERTION. No new Deep Research, release, license grant or independent scientific certification. Material PRs require separate owner merge approval.
 
 | Planned concept ID | English | Indonesian | Prerequisites |
 |---|---|---|---|
@@ -11,10 +11,10 @@ Reserved repository. The founder requested preparation for one Gemini Deep Resea
 | statistics.inference.hypothesis-tests | Hypothesis testing | Pengujian hipotesis | statistics.inference.estimation |
 | statistics.modeling.correlation-regression | Correlation and simple linear regression | Korelasi dan regresi linear sederhana | statistics.descriptive.summary; statistics.inference.estimation; math.functions.linear-functions |
 
-Use the single Gemini prompt (linked below) and the full planned inventory in central Science. No separate Deep Research task is needed for this domain. ChatGPT does not conduct the research. The [candidate Core 1.1.0 contract](https://github.com/AZWORXSCIENCE/core/blob/16d090220a187edf243872b5ce0cd663b1ad7dd5/contracts/concept.schema.v1.1.0.json) supports the prefix statistics.; actual merged revision must be pinned before integration. All future drafts L0 / NOASSERTION with sources and provenance. Human scientific/reuse-rights reviews are deferred on owner instruction; no human certification or blanket grant is implied. Safe bounded virtual education only.
+Historical five-domain research preparation preserved below; owner has provided the research handoff. Use the pinned [Core 1.1.0](https://github.com/AZWORXSCIENCE/core/tree/e4df870760fdefb39745a0663983d85fba404466) for schema validation and keep all packages L0 / NOASSERTION.
 
 - [Unified prompt](https://github.com/AZWORXSCIENCE/science/blob/82a77f3ac3baf70677a04e3f9ccb8ba47d58cde8/proposals/mission-07-fundamentals-gemini-prompt.md)
 - [Inventory](https://github.com/AZWORXSCIENCE/science/blob/82a77f3ac3baf70677a04e3f9ccb8ba47d58cde8/proposals/mission-07-fundamentals-inventory.json)
 - [Batch plan](https://github.com/AZWORXSCIENCE/science/blob/82a77f3ac3baf70677a04e3f9ccb8ba47d58cde8/proposals/mission-07-fundamentals-batch.md)
 
-Next: owner runs Gemini and supplies output; central activation approval, Core merge/readback and scoped integration PR remain separate gates.
+Next: scoped candidate implementation PR, structure/numerical tests and separate owner merge approval. No release or validation promotion.
